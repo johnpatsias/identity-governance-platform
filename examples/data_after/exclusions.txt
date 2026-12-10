@@ -1,0 +1,4 @@
+# Reviewed separately: service accounts and sealed break-glass accounts
+svc-backup
+bg-emergency-01
+bg-emergency-02

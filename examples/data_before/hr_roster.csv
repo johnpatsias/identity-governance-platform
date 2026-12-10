@@ -1,0 +1,53 @@
+EmployeeID,FirstName,LastName,SamAccountName,Department,Title,Manager,Status,HireDate,TermDate
+E1001,Omar,Diaz,omar.diaz,FrontDesk,Patient Services Rep,tina.santos,Active,2026-05-09,
+E1002,Victor,Hughes,victor.hughes,FrontDesk,Patient Services Rep,tina.santos,Active,2024-09-11,
+E1003,Ines,Flores,ines.flores,FrontDesk,Patient Services Rep,tina.santos,Active,2021-01-29,
+E1004,Hugo,Garcia,hugo.garcia,Billing,Billing Specialist,eva.jensen,Active,2026-04-06,
+E1005,Rosa,Quintero,rosa.quintero,FrontDesk,Patient Services Rep,tina.santos,Active,2026-04-23,
+E1006,Kara,Morales,kara.morales,FrontDesk,Patient Services Rep,tina.santos,Active,2024-01-22,
+E1007,Dario,Morales,dario.morales,FrontDesk,Patient Services Rep,tina.santos,Active,2021-08-07,
+E1008,Victor,Abbott,victor.abbott,FrontDesk,Patient Services Rep,tina.santos,Active,2021-07-30,
+E1009,Uma,Diaz,uma.diaz,Nursing,Registered Nurse,tina.santos,Active,2021-04-01,
+E1010,Hector,Ueda,hector.ueda,Nursing,Registered Nurse,tina.santos,Active,2025-11-29,
+E1011,Zoe,Quintero,zoe.quintero,Nursing,Registered Nurse,tina.santos,Active,2025-04-05,
+E1012,Nina,Klein,nina.klein,Nursing,Registered Nurse,tina.santos,Active,2020-11-23,
+E1013,Jorge,Flores,jorge.flores,Nursing,Registered Nurse,tina.santos,Active,2021-11-19,
+E1014,Vera,Walsh,vera.walsh,Management,Clinical Operations Manager,eva.jensen,Active,2022-07-16,
+E1015,Luis,Ueda,luis.ueda,Nursing,Registered Nurse,tina.santos,Leave,2025-11-18,
+E1016,Felix,Walsh,felix.walsh,Nursing,Registered Nurse,tina.santos,Active,2026-03-09,
+E1017,Nina,Santos,nina.santos,Nursing,Registered Nurse,tina.santos,Active,2022-06-09,
+E1018,Paula,Ueda,paula.ueda,Nursing,Registered Nurse,tina.santos,Active,2020-06-17,
+E1019,Elena,Diaz,elena.diaz,Providers,Medical Director,eva.jensen,Active,2025-11-24,
+E1020,Jon,Reyes,jon.reyes,Providers,Physician,elena.diaz,Active,2025-12-15,
+E1021,Omar,Hughes,omar.hughes,Providers,Physician,elena.diaz,Active,2023-04-05,
+E1022,Elena,Ortiz,elena.ortiz,Providers,Physician,elena.diaz,Active,2023-03-09,
+E1023,Rosa,Jensen,rosa.jensen,Providers,Physician,elena.diaz,Active,2021-04-19,
+E1024,Hugo,Alvarez,hugo.alvarez,Providers,Physician,elena.diaz,Active,2025-12-18,
+E1025,Hector,Perez,hector.perez,Providers,Physician,elena.diaz,Active,2025-08-22,
+E1026,Xavier,Young,xavier.young,Providers,Physician,elena.diaz,Active,2025-01-05,
+E1027,Bruno,Evans,bruno.evans,Providers,Physician,elena.diaz,Active,2026-03-01,
+E1028,Hugo,Torres,hugo.torres,Billing,Billing Specialist,eva.jensen,Active,2025-03-29,
+E1029,Ana,Nguyen,ana.nguyen,Billing,Billing Specialist,eva.jensen,Active,2025-04-23,
+E1030,Bruno,Jensen,bruno.jensen,Billing,Billing Specialist,eva.jensen,Active,2022-06-13,
+E1031,Paula,Castro,paula.castro,Billing,Billing Specialist,eva.jensen,Active,2024-11-15,
+E1032,Bruno,Garcia,bruno.garcia,Billing,Billing Specialist,eva.jensen,Active,2022-02-27,
+E1033,Wendy,Walsh,wendy.walsh,Billing,Billing Specialist,eva.jensen,Active,2023-12-17,
+E1034,Eva,Jensen,eva.jensen,Management,Practice Administrator,,Active,2020-06-23,
+E1035,Tina,Santos,tina.santos,Management,Operations Manager,eva.jensen,Active,2022-08-05,
+E1036,Dario,Flores,dario.flores,IT,IT Administrator,tina.santos,Active,2025-08-14,
+E1037,Wendy,Zamora,wendy.zamora,IT,IT Administrator,tina.santos,Active,2020-07-20,
+E1038,Paula,Young,paula.young,IT,IT Administrator,tina.santos,Active,2023-11-14,
+E1039,Maria,Lopez,maria.lopez,FrontDesk,Patient Services Rep,tina.santos,Active,2025-02-14,
+E1040,Kevin,Shah,dr.kevin.shah,Providers,Physician,elena.diaz,Active,2023-08-26,
+E1041,Temp,Contractor,temp.contractor,Billing,Billing Contractor,eva.jensen,Terminated,2024-06-26,2026-10-21 05:00
+E1042,Celia,Nguyen,celia.nguyen,Nursing,Registered Nurse,tina.santos,Terminated,2024-03-20,2026-10-02 03:00
+E1043,Carla,Ortiz,carla.ortiz,FrontDesk,Patient Services Rep,tina.santos,Terminated,2022-03-29,2026-09-24 09:00
+E1044,Yara,Vargas,yara.vargas,Billing,Billing Specialist,eva.jensen,Terminated,2023-01-06,2026-09-20 09:00
+E1045,Alma,Santos,alma.santos,Nursing,Registered Nurse,tina.santos,Terminated,2022-07-26,2026-10-22 09:00
+E1046,Sara,Alvarez,sara.alvarez,Providers,Physician,elena.diaz,Terminated,2022-11-16,2026-11-05 07:00
+E1047,Pablo,Zamora,pablo.zamora,FrontDesk,Patient Services Rep,tina.santos,Terminated,2020-09-30,2026-10-12 03:00
+E1048,Olga,Alvarez,olga.alvarez,Nursing,Registered Nurse,tina.santos,Terminated,2023-09-02,2026-11-25 05:00
+E1049,Iris,Hughes,iris.hughes,FrontDesk,Patient Services Rep,tina.santos,Terminated,2023-11-24,2026-11-29 05:00
+E1050,Hugo,Hughes,hugo.hughes,Nursing,Registered Nurse,tina.santos,Active,2026-12-02,
+E1051,Sam,Cruz,sam.cruz,FrontDesk,Patient Services Rep,tina.santos,Active,2026-12-03,
+E1052,Yara,Ortiz,yara.ortiz,Billing,Billing Specialist,eva.jensen,Active,2026-12-04,

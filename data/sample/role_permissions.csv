@@ -1,0 +1,18 @@
+Role,System,Permission,Access,DataClass
+FrontDesk,SQL01 LakesideEHR,role_frontdesk: read patient demographics,read,PII
+FrontDesk,SQL01 LakesideEHR,role_frontdesk: read encounter schedule fields,read,PHI
+FrontDesk,SQL01 LakesideEHR,role_frontdesk: write scheduling,write,PHI
+FrontDesk,SQL01 LakesideEHR,"SSN, income and coverage masked",masked,PII
+Nurse,SQL01 LakesideEHR,role_clinical: read clinical.* for own care-team patients (row-level security),read,PHI
+Nurse,SQL01 LakesideEHR,role_clinical: write notes and orders,write,PHI
+Provider,SQL01 LakesideEHR,role_clinical: read clinical.* for own care-team patients (row-level security),read,PHI
+Provider,SQL01 LakesideEHR,role_clinical: write notes and orders,write,PHI
+Billing,SQL01 LakesideEHR,role_billing: read billing.*,read,Financial
+Billing,SQL01 LakesideEHR,role_billing: read patient billing fields incl. full birth date,read,PII
+Billing,SQL01 LakesideEHR,role_billing: write claims,write,Financial
+Billing,SQL01 LakesideEHR,Diagnosis text masked except codes,masked,PHI
+PracticeMgr,SQL01 LakesideEHR,"role_reporting: read aggregate views, no full SSN",read,PHI (aggregate)
+ITAdmin,"DC01, SQL01, WS01-02",Local and server administration,admin,System
+ITAdmin,SQL01 LakesideEHR,No PHI read by default,none,PHI
+SQLAdmin,SQL01,"sysadmin, every action in SQL Server Audit",admin,PHI
+BreakGlass,SQL01 LakesideEHR,role_breakglass: read clinical.* unfiltered; Wazuh alert level 12 on use,read,PHI

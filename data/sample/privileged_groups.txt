@@ -1,0 +1,7 @@
+Domain Admins
+Enterprise Admins
+Schema Admins
+Administrators
+Backup Operators
+GG-Priv-BreakGlass
+GG-Priv-SQLAdmin

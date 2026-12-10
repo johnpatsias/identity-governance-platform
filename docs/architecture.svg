@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="t">Identity governance platform architecture</title>
+  <desc id="d">HR roster, Active Directory export and the Windows Security log feed a Python governance engine with four parts: joiner/mover/leaver planner, account hygiene checks, access certification and privileged access monitoring. It produces a dry-run change plan applied by a guarded PowerShell runner, manager review files, a compliance report mapped to HIPAA and PCI DSS, and an audit log ready for a SIEM.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6476"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#c9ced8;stroke-width:1.2}
+      .eng{fill:#eef3fb;stroke:#2f5d9e;stroke-width:1.4}
+      .mod{fill:#fff;stroke:#2f5d9e;stroke-width:1}
+      .out{fill:#f4f8f2;stroke:#3d7a4a;stroke-width:1.2}
+      .ad{fill:#fbf6ee;stroke:#a06a1c;stroke-width:1.2}
+      .h{font-size:15px;font-weight:650;fill:#1d2433}
+      .s{font-size:12.5px;fill:#5b6476}
+      .lab{font-size:12px;fill:#5b6476}
+      .sec{font-size:12px;font-weight:700;letter-spacing:.08em;fill:#5b6476}
+      line,path.l{stroke:#5b6476;stroke-width:1.4;fill:none}
+    </style>
+  </defs>
+
+  <text x="20" y="30" class="sec">INPUTS</text>
+  <text x="330" y="30" class="sec">GOVERNANCE ENGINE (PYTHON, READ-ONLY)</text>
+  <text x="820" y="30" class="sec">OUTPUTS</text>
+
+  <!-- Inputs -->
+  <rect x="20" y="50" width="250" height="78" rx="8" class="box"/>
+  <text x="36" y="76" class="h">HR roster (CSV)</text>
+  <text x="36" y="97" class="s">Source of truth: status, department,</text>
+  <text x="36" y="114" class="s">manager, hire and termination dates</text>
+
+  <rect x="20" y="150" width="250" height="96" rx="8" class="box"/>
+  <text x="36" y="176" class="h">Active Directory export</text>
+  <text x="36" y="197" class="s">Export-IdentityData.ps1 (read-only):</text>
+  <text x="36" y="214" class="s">accounts, groups, last sign-in,</text>
+  <text x="36" y="231" class="s">password flags</text>
+
+  <rect x="20" y="268" width="250" height="96" rx="8" class="box"/>
+  <text x="36" y="294" class="h">Windows Security log</text>
+  <text x="36" y="315" class="s">4720 created · 4725 disabled</text>
+  <text x="36" y="332" class="s">4728/4732/4756 group add</text>
+  <text x="36" y="349" class="s">4729/4733/4757 group remove</text>
+
+  <rect x="20" y="386" width="250" height="78" rx="8" class="box"/>
+  <text x="36" y="412" class="h">Policy and approvals</text>
+  <text x="36" y="433" class="s">Role catalog, SoD rules, baseline,</text>
+  <text x="36" y="450" class="s">change tickets, policy.json</text>
+
+  <!-- Engine -->
+  <rect x="320" y="50" width="450" height="414" rx="10" class="eng"/>
+  <rect x="340" y="70" width="200" height="120" rx="7" class="mod"/>
+  <text x="354" y="95" class="h">1 · Joiner/mover/leaver</text>
+  <text x="354" y="116" class="s">HR vs AD diff → create,</text>
+  <text x="354" y="133" class="s">move, disable. Inactive</text>
+  <text x="354" y="150" class="s">90+ days → disable. Time</text>
+  <text x="354" y="167" class="s">to disable from 4725 events</text>
+
+  <rect x="550" y="70" width="200" height="120" rx="7" class="mod"/>
+  <text x="564" y="95" class="h">2 · Access certification</text>
+  <text x="564" y="116" class="s">Managers review people; role</text>
+  <text x="564" y="133" class="s">owners review role grants.</text>
+  <text x="564" y="150" class="s">No self-review. Rejects edits,</text>
+  <text x="564" y="167" class="s">flags rubber-stamps</text>
+
+  <rect x="340" y="206" width="200" height="120" rx="7" class="mod"/>
+  <text x="354" y="231" class="h">3 · Privileged monitoring</text>
+  <text x="354" y="252" class="s">Every privileged add must</text>
+  <text x="354" y="269" class="s">match a ticket. Drift check</text>
+  <text x="354" y="286" class="s">vs approved baseline catches</text>
+  <text x="354" y="303" class="s">adds the log missed</text>
+
+  <rect x="550" y="206" width="200" height="120" rx="7" class="mod"/>
+  <text x="564" y="231" class="h">Account and role checks</text>
+  <text x="564" y="252" class="s">Orphan, shared, stale and</text>
+  <text x="564" y="269" class="s">leaver-still-enabled accounts.</text>
+  <text x="564" y="286" class="s">Roles: owner, eligibility,</text>
+  <text x="564" y="303" class="s">SoD, shadow roles</text>
+
+  <rect x="340" y="342" width="410" height="104" rx="7" class="mod"/>
+  <text x="354" y="367" class="h">4 · Controls and compliance mapping</text>
+  <text x="354" y="388" class="s">12 controls (IG-01 … IG-12), each with a measured number,</text>
+  <text x="354" y="405" class="s">pass / warn / fail, and the HIPAA Security Rule (45 CFR 164.308,</text>
+  <text x="354" y="422" class="s">164.312) and PCI DSS v4.0.1 (Req. 7, 8, 10) items it supports</text>
+
+  <!-- Outputs -->
+  <rect x="820" y="50" width="260" height="96" rx="8" class="out"/>
+  <text x="836" y="76" class="h">Dry-run change plan (JSON)</text>
+  <text x="836" y="97" class="s">Reviewed by a person, then</text>
+  <text x="836" y="114" class="s">applied by Invoke-JmlPlan.ps1</text>
+  <text x="836" y="131" class="s">from an adm- account</text>
+
+  <rect x="820" y="166" width="260" height="78" rx="8" class="out"/>
+  <text x="836" y="192" class="h">Manager review files</text>
+  <text x="836" y="213" class="s">Returned decisions → revocations</text>
+  <text x="836" y="230" class="s">+ SHA-256 evidence record</text>
+
+  <rect x="820" y="264" width="260" height="78" rx="8" class="out"/>
+  <text x="836" y="290" class="h">Compliance report</text>
+  <text x="836" y="311" class="s">HTML for people, JSON for tools,</text>
+  <text x="836" y="328" class="s">before / after measured the same way</text>
+
+  <rect x="820" y="362" width="260" height="102" rx="8" class="out"/>
+  <text x="836" y="388" class="h">Audit log (SIEM-ready)</text>
+  <text x="836" y="409" class="s">igp_audit.jsonl: every change,</text>
+  <text x="836" y="426" class="s">dry run and blocked attempt.</text>
+  <text x="836" y="443" class="s">Disable-IgpAccount.ps1 for</text>
+  <text x="836" y="458" class="s">incident containment</text>
+
+  <!-- AD apply -->
+  <rect x="320" y="510" width="760" height="90" rx="10" class="ad"/>
+  <text x="340" y="537" class="h">PowerShell runner guardrails (IgpAd.psm1)</text>
+  <text x="340" y="560" class="s">Staff OU only · never grants a privileged group · REVIEW items never run · adm- accounts can only be disabled ·</text>
+  <text x="340" y="579" class="s">new accounts start disabled with a random 20-character password · prior groups saved before removal · dry run by default</text>
+
+  <!-- Arrows: inputs to engine -->
+  <line x1="270" y1="89" x2="318" y2="110" marker-end="url(#a)"/>
+  <line x1="270" y1="198" x2="318" y2="198" marker-end="url(#a)"/>
+  <line x1="270" y1="316" x2="318" y2="286" marker-end="url(#a)"/>
+  <line x1="270" y1="425" x2="318" y2="400" marker-end="url(#a)"/>
+  <!-- engine to outputs -->
+  <line x1="770" y1="98" x2="818" y2="98" marker-end="url(#a)"/>
+  <line x1="770" y1="205" x2="818" y2="205" marker-end="url(#a)"/>
+  <line x1="770" y1="303" x2="818" y2="303" marker-end="url(#a)"/>
+  <!-- plan to AD runner -->
+  <path class="l" d="M1080,120 C1095,120 1095,490 1060,508" marker-end="url(#a)"/>
+  <!-- runner to audit -->
+  <path class="l" d="M900,508 L900,466" marker-end="url(#a)"/>
+  <!-- revocations back into plan -->
+  <path class="l" d="M820,232 C800,232 800,140 818,132" marker-end="url(#a)"/>
+  <text x="40" y="580" class="lab">changes in AD feed</text>
+  <text x="40" y="596" class="lab">the next export</text>
+  <path class="l" d="M320,555 C150,555 140,470 140,250" marker-end="url(#a)"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1YTc4MjRlZC1jYWE1LTRmNDMtYWYwOS1jODM3OWY3NDRlMzQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaF0rxSER8iM+36ShyQPayKQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplYmZkMTNjOC1hMjQwLTRhOTYtYTRlOS01Zjk1NTA5YjZlYjRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonEizMrGBzGFGpKh0MWYNHAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggYKhQIjhhWgnXIooQlprPtxryVB3RBV3GZyVrElF13l2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIw9EUvoAdz5ZhFZa/lnorsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIF//8JBNVeYwZtSxsodoFOikK7nKO+r348HjqyHR1ZosZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR8XZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjVhNzgyNGVkLWNhYTUtNGY0My1hZjA5LWM4Mzc5Zjc0NGUzNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjliZjIwMTI1LWVhZDEtNDAyOS1iYmU3LTMzM2VhOTM1ZjY1YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBgqFAiOGFaCdciihCWms+3GvJUHdEFXcZnJWsSUXXeXaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg6Ueaw2usvhXE4IQ/9Ao71zhfLbseuSA3ExVeOFpK+cuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggjDM3Ao9kSkgr5nzwhUi+Nj8CPSOjnIIyM+aqhHdGdHF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJUSh9oJsWVLEA87UPPaTwa0RxcVUqXu4dTHfHoyWXbI2XsRLB5KECnmo2/rGm4FmlzNyIeuTxOjIK48SDI48g4=</c2pa:manifest></metadata></svg>

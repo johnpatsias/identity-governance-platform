@@ -1,0 +1,5 @@
+RuleID,RoleA,RoleB,Severity,Why
+SOD-01,FrontDesk,Billing,high,"One person could register a patient visit and post its payment, hiding a skimmed copay."
+SOD-02,Billing,PracticeMgr,medium,One person could post write-offs and approve the reports that should catch them.
+SOD-03,SQLAdmin,*,critical,A DBA who also works in the data could change records and the audit trail that shows it.
+SOD-04,BreakGlass,*,critical,Break-glass must stay on sealed accounts; on a person's account every chart is open with no alert context.

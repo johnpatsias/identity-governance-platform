@@ -1,0 +1,12 @@
+[project]
+name = "identity-governance-platform"
+version = "0.1.0"
+description = "Joiner/mover/leaver, access reviews, privileged access monitoring and compliance reporting for an AD lab"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

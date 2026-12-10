@@ -1,0 +1,15 @@
+Campaign,Reviewer,SamAccountName,Name,Department,Entitlement,Privileged,Suggested,Why,Decision,Comment,ReviewedOn
+2026Q4,eva.jensen,ana.nguyen,Ana Nguyen,Billing,GG-Role-Billing,No,Keep,,Keep,,2026-11-27 09:30
+2026Q4,eva.jensen,bruno.garcia,Bruno Garcia,Billing,GG-Role-Billing,No,Keep,,Keep,,2026-11-27 09:33
+2026Q4,eva.jensen,bruno.garcia,Bruno Garcia,Billing,GG-Priv-SQLAdmin,Yes,Revoke,Not part of this person's role,Revoke,,2026-11-27 09:36
+2026Q4,eva.jensen,bruno.jensen,Bruno Jensen,Billing,GG-Role-Billing,No,Keep,,Keep,,2026-11-27 09:39
+2026Q4,eva.jensen,bruno.jensen,Bruno Jensen,Billing,GG-Role-PracticeMgr,No,Revoke,Not part of this person's role,Revoke,,2026-11-27 09:42
+2026Q4,eva.jensen,elena.diaz,Elena Diaz,Providers,GG-Role-Provider,No,Keep,,Keep,,2026-11-27 09:45
+2026Q4,eva.jensen,hugo.garcia,Hugo Garcia,Billing,GG-Role-FrontDesk,No,Keep,,Keep,,2026-11-27 09:48
+2026Q4,eva.jensen,hugo.torres,Hugo Torres,Billing,GG-Role-Billing,No,Keep,,Keep,,2026-11-27 09:51
+2026Q4,eva.jensen,hugo.torres,Hugo Torres,Billing,Domain Admins,Yes,Revoke,Not part of this person's role,Revoke,,2026-11-27 09:54
+2026Q4,eva.jensen,paula.castro,Paula Castro,Billing,GG-Role-Billing,No,Keep,,Keep,,2026-11-27 09:57
+2026Q4,eva.jensen,temp.contractor,Temp Contractor,Billing,GG-Role-Billing,No,Revoke,"Signed in 2026-11-03 00:00, after termination",Revoke,,2026-11-27 10:00
+2026Q4,eva.jensen,tina.santos,Tina Santos,Management,GG-Role-PracticeMgr,No,Keep,,Keep,,2026-11-27 10:03
+2026Q4,eva.jensen,vera.walsh,Vera Walsh,Management,GG-Role-Nurse,No,Keep,,Keep,,2026-11-27 10:06
+2026Q4,eva.jensen,wendy.walsh,Wendy Walsh,Billing,GG-Role-Billing,No,Keep,,Keep,,2026-11-27 10:09

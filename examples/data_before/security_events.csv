@@ -1,0 +1,18 @@
+TimeCreated,EventID,RecordId,Computer,SubjectUserName,TargetUserName,GroupName
+2026-09-20 13:00,4725,880005,DC01.lakeside.lab,adm-dario.flores,yara.vargas,
+2026-09-20 13:01,4729,880006,DC01.lakeside.lab,adm-dario.flores,yara.vargas,GG-Role-Billing
+2026-09-24 12:00,4725,880003,DC01.lakeside.lab,adm-dario.flores,carla.ortiz,
+2026-09-24 12:01,4729,880004,DC01.lakeside.lab,adm-dario.flores,carla.ortiz,GG-Role-FrontDesk
+2026-10-02 04:30,4725,880001,DC01.lakeside.lab,adm-dario.flores,celia.nguyen,
+2026-10-02 04:31,4729,880002,DC01.lakeside.lab,adm-dario.flores,celia.nguyen,GG-Role-Nurse
+2026-10-14 07:00,4725,880011,DC01.lakeside.lab,adm-dario.flores,pablo.zamora,
+2026-10-14 07:01,4729,880012,DC01.lakeside.lab,adm-dario.flores,pablo.zamora,GG-Role-FrontDesk
+2026-10-22 15:00,4725,880007,DC01.lakeside.lab,adm-dario.flores,alma.santos,
+2026-10-22 15:01,4729,880008,DC01.lakeside.lab,adm-dario.flores,alma.santos,GG-Role-Nurse
+2026-11-01 09:00,4728,880016,DC01.lakeside.lab,adm-paula.young,bruno.garcia,GG-Priv-SQLAdmin
+2026-11-06 03:00,4725,880009,DC01.lakeside.lab,adm-dario.flores,sara.alvarez,
+2026-11-06 03:01,4729,880010,DC01.lakeside.lab,adm-dario.flores,sara.alvarez,GG-Role-Provider
+2026-11-10 14:00,4728,880013,DC01.lakeside.lab,adm-dario.flores,svc-backup,Backup Operators
+2026-11-22 14:00,4728,880014,DC01.lakeside.lab,adm-dario.flores,adm-wendy.zamora,Schema Admins
+2026-11-22 15:00,4729,880015,DC01.lakeside.lab,adm-dario.flores,adm-wendy.zamora,Schema Admins
+2026-11-28 02:14,4728,880017,DC01.lakeside.lab,wendy.zamora,hugo.torres,Domain Admins

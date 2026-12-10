@@ -1,0 +1,26 @@
+Time,Operator,Ticket,Action,Account,Result,Reason,Removed,Added
+2026-12-01 10:04,adm-dario.flores,CHG-1100,DISABLE,temp.contractor,Applied,"Terminated in HR, still enabled in AD",GG-Role-Billing,
+2026-12-01 10:08,adm-dario.flores,CHG-1100,DISABLE,olga.alvarez,Applied,"Terminated in HR, still enabled in AD",GG-Role-Nurse,
+2026-12-01 10:12,adm-dario.flores,CHG-1100,DISABLE,iris.hughes,Applied,"Terminated in HR, still enabled in AD",GG-Role-FrontDesk,
+2026-12-01 10:16,adm-dario.flores,CHG-1100,DISABLE,ana.nguyen,Applied,No sign-in for 210 days (limit 90),GG-Role-Billing,
+2026-12-01 10:20,adm-dario.flores,CHG-1100,DISABLE,old.scanner,Applied,No sign-in for 300 days (limit 90),GG-Role-FrontDesk,
+2026-12-01 10:24,adm-dario.flores,CHG-1100,DISABLE,rosa.jensen,Applied,No sign-in for 97 days (limit 90),GG-Role-Provider,
+2026-12-01 10:28,adm-dario.flores,CHG-1100,DISABLE,victor.abbott,Applied,No sign-in for 92 days (limit 90),GG-Role-FrontDesk,
+2026-12-01 10:32,adm-dario.flores,CHG-1100,DISABLE,zoe.quintero,Applied,No sign-in for 131 days (limit 90),GG-Role-Nurse,
+2026-12-01 10:36,adm-dario.flores,CHG-1100,CREATE,hugo.hughes,Applied,New hire in HR with no AD account,,GG-Role-Nurse
+2026-12-01 10:40,adm-dario.flores,CHG-1100,CREATE,sam.cruz,Applied,New hire in HR with no AD account,,GG-Role-FrontDesk
+2026-12-01 10:44,adm-dario.flores,CHG-1100,CREATE,yara.ortiz,Applied,New hire in HR with no AD account,,GG-Role-Billing
+2026-12-01 10:48,adm-dario.flores,CHG-1100,MOVE,hugo.garcia,Applied,Department changed from FrontDesk to Billing,GG-Role-FrontDesk,GG-Role-Billing
+2026-12-01 10:52,adm-dario.flores,CHG-1100,MOVE,vera.walsh,Applied,Department changed from Nursing to Management,GG-Role-Nurse,GG-Role-PracticeMgr
+2026-12-01 10:56,adm-dario.flores,CHG-1100,DISABLE,billing.temp,Applied,Enabled account with no HR record (orphan or shared),GG-Role-Billing,
+2026-12-01 11:00,adm-dario.flores,CHG-1100,DISABLE,frontdesk,Applied,Enabled account with no HR record (orphan or shared),GG-Role-FrontDesk,
+2026-12-01 11:02,adm-dario.flores,CHG-1100,REVOKE,bruno.garcia,Applied,Revoked in access review 2026Q4,GG-Priv-SQLAdmin,
+2026-12-01 11:04,adm-dario.flores,CHG-1100,REVOKE,bruno.jensen,Applied,Revoked in access review 2026Q4,GG-Role-PracticeMgr,
+2026-12-01 11:04,adm-dario.flores,CHG-1100,REVOKE,frontdesk,Applied,Revoked in access review 2026Q4,GG-Role-FrontDesk,
+2026-12-01 11:06,adm-dario.flores,CHG-1100,REVOKE,hugo.torres,Applied,Revoked in access review 2026Q4,Domain Admins,
+2026-12-01 11:08,adm-dario.flores,CHG-1100,REVOKE,ines.flores,Applied,Revoked in access review 2026Q4,GG-Role-Referrals,
+2026-12-01 11:08,adm-dario.flores,CHG-1100,REVOKE,iris.hughes,Applied,Revoked in access review 2026Q4,GG-Role-FrontDesk,
+2026-12-01 11:08,adm-dario.flores,CHG-1100,REVOKE,old.scanner,Applied,Revoked in access review 2026Q4,GG-Role-FrontDesk,
+2026-12-01 11:08,adm-dario.flores,CHG-1100,REVOKE,olga.alvarez,Applied,Revoked in access review 2026Q4,GG-Role-Nurse,
+2026-12-01 11:08,adm-dario.flores,CHG-1100,REVOKE,temp.contractor,Applied,Revoked in access review 2026Q4,GG-Role-Billing,
+2026-12-01 11:10,adm-dario.flores,CHG-1100,REVOKE,victor.hughes,Applied,Revoked in access review 2026Q4,GG-Role-Billing,

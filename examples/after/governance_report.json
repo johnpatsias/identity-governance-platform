@@ -1,0 +1,715 @@
+{
+  "org": "Lakeside Family Clinic (fictional lab)",
+  "as_of": "2026-12-01 11:15",
+  "campaign": "2026Q4",
+  "policy": {
+    "stale_days": 90,
+    "new_account_grace_days": 14,
+    "leaver_sla_hours": 24,
+    "joiner_lead_days": 7,
+    "certification_interval_days": 90,
+    "business_hours": [
+      7,
+      19
+    ],
+    "fallback_reviewer": ""
+  },
+  "kpis": {
+    "controls_total": 12,
+    "controls_passed": 10,
+    "enabled_accounts": 42,
+    "privileged_accounts": 6,
+    "leaver_on_time_rate": 0.5555555555555556,
+    "leaver_sla_hours": 24,
+    "median_hours_to_disable": 20.0,
+    "unapproved_privileged": 0,
+    "certification_completion": 1.0,
+    "planned_actions": 4,
+    "findings": 1,
+    "role_findings": 0,
+    "sod_conflicts": 0,
+    "roles_certified": 8,
+    "roles_total": 8
+  },
+  "controls": [
+    {
+      "id": "IG-01",
+      "name": "Leavers lose access within the SLA",
+      "status": "warn",
+      "measure": "5 of 9 leavers disabled within 24h; 4 late; 0 still enabled; median 20.0h",
+      "hipaa": [
+        "164.308(a)(3)(ii)(C) Termination procedures"
+      ],
+      "pci": [
+        "8.2.5 Access for terminated users revoked immediately"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "IG-02",
+      "name": "Joiners get only their role's access, from an HR record",
+      "status": "pass",
+      "measure": "0 new hires planned from HR with role-matrix groups; no access without an HR record",
+      "hipaa": [
+        "164.308(a)(4)(ii)(B) Access authorization"
+      ],
+      "pci": [
+        "7.2.2 Access assigned by job function and least privilege",
+        "8.2.4 User ID changes authorized"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "IG-03",
+      "name": "Movers' old access is removed when their role changes",
+      "status": "pass",
+      "measure": "0 role changes in HR not yet applied in AD",
+      "hipaa": [
+        "164.308(a)(4)(ii)(C) Access establishment and modification"
+      ],
+      "pci": [
+        "8.2.4 User ID changes authorized"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "IG-04",
+      "name": "Inactive accounts disabled within 90 days",
+      "status": "pass",
+      "measure": "0 enabled accounts inactive past the limit",
+      "hipaa": [
+        "164.308(a)(4)(ii)(C) Access establishment and modification"
+      ],
+      "pci": [
+        "8.2.6 Inactive accounts removed or disabled within 90 days"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "IG-05",
+      "name": "Every account belongs to one known person",
+      "status": "pass",
+      "measure": "0 enabled accounts with no HR owner or a shared name",
+      "hipaa": [
+        "164.312(a)(2)(i) Unique user identification"
+      ],
+      "pci": [
+        "8.2.1 Unique ID for every user",
+        "8.2.2 Shared accounts only by exception"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "IG-06",
+      "name": "Access matches the role (least privilege)",
+      "status": "pass",
+      "measure": "0 accounts with groups beyond their role",
+      "hipaa": [
+        "164.308(a)(4)(ii)(B) Access authorization"
+      ],
+      "pci": [
+        "7.2.2 Access assigned by job function and least privilege"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "IG-07",
+      "name": "Periodic access review completed",
+      "status": "pass",
+      "measure": "56 of 56 entitlements decided (100%); 10 revoked; 0 problems",
+      "hipaa": [
+        "164.308(a)(4)(ii)(C) Access establishment and modification",
+        "164.308(a)(3)(ii)(B) Workforce clearance procedure"
+      ],
+      "pci": [
+        "7.2.4 User accounts and access reviewed at least every six months"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "IG-08",
+      "name": "Privileged group changes are approved",
+      "status": "warn",
+      "measure": "7 privileged changes logged, 5 with a ticket; 0 unapproved memberships in place now, 2 unapproved adds in the log",
+      "hipaa": [
+        "164.308(a)(3)(ii)(A) Authorization and/or supervision"
+      ],
+      "pci": [
+        "8.2.4 User ID changes authorized",
+        "10.2.1.5 Account and privilege changes logged"
+      ],
+      "evidence": [
+        "Domain Admins / hugo.torres: Event 4728: no approved change ticket; outside business hours; made from day-to-day account wendy.zamora",
+        "GG-Priv-SQLAdmin / bruno.garcia: Event 4728: no approved change ticket; outside business hours"
+      ]
+    },
+    {
+      "id": "IG-09",
+      "name": "Admin rights only on separate admin accounts",
+      "status": "pass",
+      "measure": "0 day-to-day accounts hold privileged groups",
+      "hipaa": [
+        "164.308(a)(4)(ii)(B) Access authorization"
+      ],
+      "pci": [
+        "7.2.2 Access assigned by job function and least privilege"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "IG-10",
+      "name": "Account and privilege activity is reviewed",
+      "status": "pass",
+      "measure": "52 security events reviewed; 2 alerts raised",
+      "hipaa": [
+        "164.308(a)(1)(ii)(D) Information system activity review",
+        "164.312(b) Audit controls"
+      ],
+      "pci": [
+        "10.4.1 Audit logs reviewed",
+        "10.2.1.5 Account and privilege changes logged"
+      ],
+      "evidence": [
+        "2026-11-01 09:00 GG-Priv-SQLAdmin / bruno.garcia: Event 4728: no approved change ticket; outside business hours",
+        "2026-11-28 02:14 Domain Admins / hugo.torres: Event 4728: no approved change ticket; outside business hours; made from day-to-day account wendy.zamora"
+      ]
+    },
+    {
+      "id": "IG-11",
+      "name": "Roles are owned, defined and certified",
+      "status": "pass",
+      "measure": "8 roles: 8 with an active owner, 8 certified within the interval; 0 shadow role groups; 0 ineligible members; owner review 17/17 lines (100%), 1 change requests",
+      "hipaa": [
+        "164.308(a)(4)(ii)(B) Access authorization",
+        "164.308(a)(4)(ii)(C) Access establishment and modification"
+      ],
+      "pci": [
+        "7.2.1 Access control model defined",
+        "7.2.3 Privileges approved by authorized personnel"
+      ],
+      "evidence": [
+        "Change requested on Billing: role_billing: read patient billing fields incl. full birth date (Billing needs year of birth for eligibility checks only; mask the full date)"
+      ]
+    },
+    {
+      "id": "IG-12",
+      "name": "No one holds conflicting roles (separation of duties)",
+      "status": "pass",
+      "measure": "0 conflicts across 0 people",
+      "hipaa": [
+        "164.308(a)(3)(ii)(A) Authorization and/or supervision",
+        "164.308(a)(4)(ii)(B) Access authorization"
+      ],
+      "pci": [
+        "7.2.2 Access assigned by job function and least privilege"
+      ],
+      "evidence": []
+    }
+  ],
+  "jml_plan": [
+    {
+      "action": "REVIEW",
+      "sam": "ana.nguyen",
+      "name": "Ana Nguyen",
+      "reason": "Active in HR but disabled in AD; manager to confirm access is still needed",
+      "employee_id": "E1029",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVIEW",
+      "sam": "rosa.jensen",
+      "name": "Rosa Jensen",
+      "reason": "Active in HR but disabled in AD; manager to confirm access is still needed",
+      "employee_id": "E1023",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVIEW",
+      "sam": "victor.abbott",
+      "name": "Victor Abbott",
+      "reason": "Active in HR but disabled in AD; manager to confirm access is still needed",
+      "employee_id": "E1008",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVIEW",
+      "sam": "zoe.quintero",
+      "name": "Zoe Quintero",
+      "reason": "Active in HR but disabled in AD; manager to confirm access is still needed",
+      "employee_id": "E1011",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    }
+  ],
+  "deprovisioning": {
+    "leavers": 9,
+    "disabled_on_time": 5,
+    "disabled_late": 4,
+    "still_enabled": 0,
+    "median_hours": 20.0,
+    "max_hours": 989.1,
+    "sla_hours": 24,
+    "on_time_rate": 0.556
+  },
+  "findings": [
+    {
+      "check": "password_never_expires",
+      "severity": "medium",
+      "sam": "omar.hughes",
+      "detail": "PasswordNeverExpires is set",
+      "items": []
+    }
+  ],
+  "privileged_changes": [
+    {
+      "time": "2026-11-01 09:00",
+      "event_id": 4728,
+      "action": "add",
+      "group": "GG-Priv-SQLAdmin",
+      "member": "bruno.garcia",
+      "actor": "adm-paula.young",
+      "ticket": "",
+      "flags": [
+        "outside business hours"
+      ]
+    },
+    {
+      "time": "2026-11-10 14:00",
+      "event_id": 4728,
+      "action": "add",
+      "group": "Backup Operators",
+      "member": "svc-backup",
+      "actor": "adm-dario.flores",
+      "ticket": "CHG-1042",
+      "flags": []
+    },
+    {
+      "time": "2026-11-22 14:00",
+      "event_id": 4728,
+      "action": "add",
+      "group": "Schema Admins",
+      "member": "adm-wendy.zamora",
+      "actor": "adm-dario.flores",
+      "ticket": "CHG-1051",
+      "flags": [
+        "outside business hours"
+      ]
+    },
+    {
+      "time": "2026-11-22 15:00",
+      "event_id": 4729,
+      "action": "remove",
+      "group": "Schema Admins",
+      "member": "adm-wendy.zamora",
+      "actor": "adm-dario.flores",
+      "ticket": "CHG-1051",
+      "flags": [
+        "outside business hours"
+      ]
+    },
+    {
+      "time": "2026-11-28 02:14",
+      "event_id": 4728,
+      "action": "add",
+      "group": "Domain Admins",
+      "member": "hugo.torres",
+      "actor": "wendy.zamora",
+      "ticket": "",
+      "flags": [
+        "outside business hours",
+        "made from day-to-day account wendy.zamora"
+      ]
+    },
+    {
+      "time": "2026-12-01 11:02",
+      "event_id": 4729,
+      "action": "remove",
+      "group": "GG-Priv-SQLAdmin",
+      "member": "bruno.garcia",
+      "actor": "adm-dario.flores",
+      "ticket": "CHG-1100",
+      "flags": []
+    },
+    {
+      "time": "2026-12-01 11:06",
+      "event_id": 4729,
+      "action": "remove",
+      "group": "Domain Admins",
+      "member": "hugo.torres",
+      "actor": "adm-dario.flores",
+      "ticket": "CHG-1100",
+      "flags": []
+    }
+  ],
+  "privileged_alerts": [
+    {
+      "kind": "unapproved_add",
+      "severity": "high",
+      "group": "GG-Priv-SQLAdmin",
+      "member": "bruno.garcia",
+      "when": "2026-11-01 09:00",
+      "actor": "adm-paula.young",
+      "detail": "Event 4728: no approved change ticket; outside business hours"
+    },
+    {
+      "kind": "unapproved_add",
+      "severity": "critical",
+      "group": "Domain Admins",
+      "member": "hugo.torres",
+      "when": "2026-11-28 02:14",
+      "actor": "wendy.zamora",
+      "detail": "Event 4728: no approved change ticket; outside business hours; made from day-to-day account wendy.zamora"
+    }
+  ],
+  "privileged_drift": [],
+  "privileged_summary": {
+    "privileged_accounts": 6,
+    "enabled_accounts": 42,
+    "privileged_share": 0.143,
+    "holders": [
+      "adm-dario.flores",
+      "adm-paula.young",
+      "adm-wendy.zamora",
+      "bg-emergency-01",
+      "bg-emergency-02",
+      "svc-backup"
+    ]
+  },
+  "certification": {
+    "campaign": "2026Q4",
+    "total_items": 56,
+    "decided": 56,
+    "kept": 46,
+    "revoked": 10,
+    "reviewers": {
+      "tina.santos": {
+        "items": 33,
+        "decided": 33,
+        "returned": true,
+        "reviewed_on": "2026-11-27 11:48"
+      },
+      "eva.jensen": {
+        "items": 14,
+        "decided": 14,
+        "returned": true,
+        "reviewed_on": "2026-11-27 10:09"
+      },
+      "elena.diaz": {
+        "items": 9,
+        "decided": 9,
+        "returned": true,
+        "reviewed_on": "2026-11-27 09:27"
+      }
+    },
+    "problems": [],
+    "revocations": [],
+    "evidence": [
+      {
+        "file": "2026Q4_elena.diaz.csv",
+        "sha256": "b5d321a0abeb0d8c01ffeeac1d0678a3e62d9e102fc2a163eca3a2ac31a7e506",
+        "bytes": 1036
+      },
+      {
+        "file": "2026Q4_eva.jensen.csv",
+        "sha256": "ff12704ce20fe671df4cb38ddb0f2fd8e27e41db7bd5168eae1f08fba2178feb",
+        "bytes": 1684
+      },
+      {
+        "file": "2026Q4_tina.santos.csv",
+        "sha256": "2db6ed82468638873f3f97dbf8bd0202d03e3a839ac0592ef5e2109d9c3526b8",
+        "bytes": 3755
+      }
+    ],
+    "completion": 1.0
+  },
+  "roles": [
+    {
+      "role": "FrontDesk",
+      "group": "GG-Role-FrontDesk",
+      "owner": "tina.santos",
+      "risk": "standard",
+      "eligible": [
+        "FrontDesk"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 7,
+      "permissions": [
+        {
+          "Role": "FrontDesk",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_frontdesk: read patient demographics",
+          "Access": "read",
+          "DataClass": "PII"
+        },
+        {
+          "Role": "FrontDesk",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_frontdesk: read encounter schedule fields",
+          "Access": "read",
+          "DataClass": "PHI"
+        },
+        {
+          "Role": "FrontDesk",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_frontdesk: write scheduling",
+          "Access": "write",
+          "DataClass": "PHI"
+        },
+        {
+          "Role": "FrontDesk",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "SSN, income and coverage masked",
+          "Access": "masked",
+          "DataClass": "PII"
+        }
+      ]
+    },
+    {
+      "role": "Nurse",
+      "group": "GG-Role-Nurse",
+      "owner": "tina.santos",
+      "risk": "elevated",
+      "eligible": [
+        "Nursing"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 8,
+      "permissions": [
+        {
+          "Role": "Nurse",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_clinical: read clinical.* for own care-team patients (row-level security)",
+          "Access": "read",
+          "DataClass": "PHI"
+        },
+        {
+          "Role": "Nurse",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_clinical: write notes and orders",
+          "Access": "write",
+          "DataClass": "PHI"
+        }
+      ]
+    },
+    {
+      "role": "Provider",
+      "group": "GG-Role-Provider",
+      "owner": "elena.diaz",
+      "risk": "elevated",
+      "eligible": [
+        "Providers"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 9,
+      "permissions": [
+        {
+          "Role": "Provider",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_clinical: read clinical.* for own care-team patients (row-level security)",
+          "Access": "read",
+          "DataClass": "PHI"
+        },
+        {
+          "Role": "Provider",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_clinical: write notes and orders",
+          "Access": "write",
+          "DataClass": "PHI"
+        }
+      ]
+    },
+    {
+      "role": "Billing",
+      "group": "GG-Role-Billing",
+      "owner": "eva.jensen",
+      "risk": "elevated",
+      "eligible": [
+        "Billing"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 6,
+      "permissions": [
+        {
+          "Role": "Billing",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_billing: read billing.*",
+          "Access": "read",
+          "DataClass": "Financial"
+        },
+        {
+          "Role": "Billing",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_billing: read patient billing fields incl. full birth date",
+          "Access": "read",
+          "DataClass": "PII"
+        },
+        {
+          "Role": "Billing",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_billing: write claims",
+          "Access": "write",
+          "DataClass": "Financial"
+        },
+        {
+          "Role": "Billing",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "Diagnosis text masked except codes",
+          "Access": "masked",
+          "DataClass": "PHI"
+        }
+      ]
+    },
+    {
+      "role": "PracticeMgr",
+      "group": "GG-Role-PracticeMgr",
+      "owner": "eva.jensen",
+      "risk": "elevated",
+      "eligible": [
+        "Management"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 3,
+      "permissions": [
+        {
+          "Role": "PracticeMgr",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_reporting: read aggregate views, no full SSN",
+          "Access": "read",
+          "DataClass": "PHI (aggregate)"
+        }
+      ]
+    },
+    {
+      "role": "ITAdmin",
+      "group": "GG-Role-ITAdmin",
+      "owner": "tina.santos",
+      "risk": "privileged",
+      "eligible": [
+        "adm"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 3,
+      "permissions": [
+        {
+          "Role": "ITAdmin",
+          "System": "DC01, SQL01, WS01-02",
+          "Permission": "Local and server administration",
+          "Access": "admin",
+          "DataClass": "System"
+        },
+        {
+          "Role": "ITAdmin",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "No PHI read by default",
+          "Access": "none",
+          "DataClass": "PHI"
+        }
+      ]
+    },
+    {
+      "role": "SQLAdmin",
+      "group": "GG-Priv-SQLAdmin",
+      "owner": "tina.santos",
+      "risk": "privileged",
+      "eligible": [
+        "adm"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 1,
+      "permissions": [
+        {
+          "Role": "SQLAdmin",
+          "System": "SQL01",
+          "Permission": "sysadmin, every action in SQL Server Audit",
+          "Access": "admin",
+          "DataClass": "PHI"
+        }
+      ]
+    },
+    {
+      "role": "BreakGlass",
+      "group": "GG-Priv-BreakGlass",
+      "owner": "eva.jensen",
+      "risk": "privileged",
+      "eligible": [
+        "sealed"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 2,
+      "permissions": [
+        {
+          "Role": "BreakGlass",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_breakglass: read clinical.* unfiltered; Wazuh alert level 12 on use",
+          "Access": "read",
+          "DataClass": "PHI"
+        }
+      ]
+    }
+  ],
+  "role_findings": [],
+  "role_certification": {
+    "campaign": "2026Q4",
+    "total": 17,
+    "decided": 17,
+    "confirmed": 16,
+    "changes": [
+      {
+        "role": "Billing",
+        "system": "SQL01 LakesideEHR",
+        "permission": "role_billing: read patient billing fields incl. full birth date",
+        "request": "Billing needs year of birth for eligibility checks only; mask the full date",
+        "by": "eva.jensen"
+      }
+    ],
+    "roles_certified": {
+      "FrontDesk": "2026-11-28 12:24",
+      "Nurse": "2026-11-28 12:30",
+      "Provider": "2026-11-28 11:54",
+      "Billing": "2026-11-28 12:06",
+      "PracticeMgr": "2026-11-28 12:09",
+      "ITAdmin": "2026-11-28 12:36",
+      "SQLAdmin": "2026-11-28 12:39",
+      "BreakGlass": "2026-11-28 12:12"
+    },
+    "roles_open": [],
+    "problems": [],
+    "evidence": [
+      {
+        "file": "2026Q4_roles_elena.diaz.csv",
+        "sha256": "c5c4c63dd77f88a10429e8d22771da2ce206dcfe04bbe2f081d16a480369f089",
+        "bytes": 408
+      },
+      {
+        "file": "2026Q4_roles_eva.jensen.csv",
+        "sha256": "c8a342272197367b2ef21abc66494cbf7dd22bcf25a276f86f383d603513a2da",
+        "bytes": 1040
+      },
+      {
+        "file": "2026Q4_roles_tina.santos.csv",
+        "sha256": "2f9ca87297257769fb6c938b8c2445aebbd45875ac1a05032123d574886f2d16",
+        "bytes": 1324
+      }
+    ],
+    "completion": 1.0
+  }
+}

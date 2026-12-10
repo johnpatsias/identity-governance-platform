@@ -1,0 +1,3 @@
+Campaign,Reviewer,Role,RiskTier,Members,System,Permission,Access,DataClass,Decision,Comment,ReviewedOn
+2026Q4,elena.diaz,Provider,elevated,10,SQL01 LakesideEHR,role_clinical: read clinical.* for own care-team patients (row-level security),read,PHI,,,
+2026Q4,elena.diaz,Provider,elevated,10,SQL01 LakesideEHR,role_clinical: write notes and orders,write,PHI,,,

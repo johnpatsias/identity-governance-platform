@@ -1,0 +1,9 @@
+Role,Group,Owner,RiskTier,Eligible,LastCertified,Description
+FrontDesk,GG-Role-FrontDesk,tina.santos,standard,FrontDesk,2026-11-28,"Check-in, scheduling, demographics"
+Nurse,GG-Role-Nurse,tina.santos,elevated,Nursing,2026-11-28,Clinical charting for the care team
+Provider,GG-Role-Provider,elena.diaz,elevated,Providers,2026-11-28,Clinical charting for the care team
+Billing,GG-Role-Billing,eva.jensen,elevated,Billing,2026-11-28,Claims and payments
+PracticeMgr,GG-Role-PracticeMgr,eva.jensen,elevated,Management,2026-11-28,Aggregate reporting
+ITAdmin,GG-Role-ITAdmin,tina.santos,privileged,adm,2026-11-28,"Server and workstation administration, no PHI by default"
+SQLAdmin,GG-Priv-SQLAdmin,tina.santos,privileged,adm,2026-11-28,"sysadmin on SQL01, audited"
+BreakGlass,GG-Priv-BreakGlass,eva.jensen,privileged,sealed,2026-11-28,Emergency unfiltered chart access; every use alerts

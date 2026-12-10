@@ -1,0 +1,10 @@
+Campaign,Reviewer,Role,RiskTier,Members,System,Permission,Access,DataClass,Decision,Comment,ReviewedOn
+2026Q4,tina.santos,FrontDesk,standard,12,SQL01 LakesideEHR,role_frontdesk: read patient demographics,read,PII,Confirm,,2026-11-28 12:15
+2026Q4,tina.santos,FrontDesk,standard,12,SQL01 LakesideEHR,role_frontdesk: read encounter schedule fields,read,PHI,Confirm,,2026-11-28 12:18
+2026Q4,tina.santos,FrontDesk,standard,12,SQL01 LakesideEHR,role_frontdesk: write scheduling,write,PHI,Confirm,,2026-11-28 12:21
+2026Q4,tina.santos,FrontDesk,standard,12,SQL01 LakesideEHR,"SSN, income and coverage masked",masked,PII,Confirm,,2026-11-28 12:24
+2026Q4,tina.santos,Nurse,elevated,11,SQL01 LakesideEHR,role_clinical: read clinical.* for own care-team patients (row-level security),read,PHI,Confirm,,2026-11-28 12:27
+2026Q4,tina.santos,Nurse,elevated,11,SQL01 LakesideEHR,role_clinical: write notes and orders,write,PHI,Confirm,,2026-11-28 12:30
+2026Q4,tina.santos,ITAdmin,privileged,3,"DC01, SQL01, WS01-02",Local and server administration,admin,System,Confirm,,2026-11-28 12:33
+2026Q4,tina.santos,ITAdmin,privileged,3,SQL01 LakesideEHR,No PHI read by default,none,PHI,Confirm,,2026-11-28 12:36
+2026Q4,tina.santos,SQLAdmin,privileged,2,SQL01,"sysadmin, every action in SQL Server Audit",admin,PHI,Confirm,,2026-11-28 12:39

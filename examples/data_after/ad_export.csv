@@ -1,0 +1,62 @@
+SamAccountName,DisplayName,EmployeeID,Enabled,Department,Title,Manager,DistinguishedName,WhenCreated,LastLogonDate,PasswordLastSet,PasswordNeverExpires,MemberOf
+omar.diaz,Omar Diaz,E1001,True,FrontDesk,Patient Services Rep,tina.santos,"CN=Omar Diaz,OU=FrontDesk,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2026-05-08 07:00,2026-11-25 18:00,2026-11-04 09:00,False,GG-Role-FrontDesk
+victor.hughes,Victor Hughes,E1002,True,FrontDesk,Patient Services Rep,tina.santos,"CN=Victor Hughes,OU=FrontDesk,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2024-09-10 18:00,2026-11-26 22:00,2026-10-29 09:00,False,GG-Role-FrontDesk
+ines.flores,Ines Flores,E1003,True,FrontDesk,Patient Services Rep,tina.santos,"CN=Ines Flores,OU=FrontDesk,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2021-01-29 01:00,2026-11-25 00:00,2026-09-15 09:00,False,GG-Role-FrontDesk
+hugo.garcia,Hugo Garcia,E1004,True,Billing,Patient Services Rep,tina.santos,"CN=Hugo Garcia,OU=FrontDesk,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2026-04-05 15:00,2026-11-25 18:00,2026-09-19 09:00,False,GG-Role-Billing
+rosa.quintero,Rosa Quintero,E1005,True,FrontDesk,Patient Services Rep,tina.santos,"CN=Rosa Quintero,OU=FrontDesk,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2026-04-22 13:00,2026-11-28 07:00,2026-10-18 09:00,False,GG-Role-FrontDesk
+kara.morales,Kara Morales,E1006,True,FrontDesk,Patient Services Rep,tina.santos,"CN=Kara Morales,OU=FrontDesk,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2024-01-21 09:00,2026-12-01 06:00,2026-09-16 09:00,False,GG-Role-FrontDesk
+dario.morales,Dario Morales,E1007,True,FrontDesk,Patient Services Rep,tina.santos,"CN=Dario Morales,OU=FrontDesk,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2021-08-06 07:00,2026-11-24 14:00,2026-11-15 09:00,False,GG-Role-FrontDesk
+victor.abbott,Victor Abbott,E1008,False,FrontDesk,Patient Services Rep,tina.santos,"CN=Victor Abbott,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2021-07-29 10:00,2026-08-31 09:00,2026-09-21 09:00,False,
+uma.diaz,Uma Diaz,E1009,True,Nursing,Registered Nurse,tina.santos,"CN=Uma Diaz,OU=Nursing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2021-03-31 23:00,2026-11-28 06:00,2026-09-30 09:00,False,GG-Role-Nurse
+hector.ueda,Hector Ueda,E1010,True,Nursing,Registered Nurse,tina.santos,"CN=Hector Ueda,OU=Nursing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2025-11-28 07:00,2026-11-30 00:00,2026-09-27 09:00,False,GG-Role-Nurse
+zoe.quintero,Zoe Quintero,E1011,False,Nursing,Registered Nurse,tina.santos,"CN=Zoe Quintero,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2025-04-04 06:00,2026-07-23 09:00,2026-09-18 09:00,False,
+nina.klein,Nina Klein,E1012,True,Nursing,Registered Nurse,tina.santos,"CN=Nina Klein,OU=Nursing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2020-11-22 13:00,2026-11-28 06:00,2026-11-12 09:00,False,GG-Role-Nurse
+jorge.flores,Jorge Flores,E1013,True,Nursing,Registered Nurse,tina.santos,"CN=Jorge Flores,OU=Nursing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2021-11-18 20:00,2026-11-28 23:00,2026-10-10 09:00,False,GG-Role-Nurse
+vera.walsh,Vera Walsh,E1014,True,Management,Registered Nurse,tina.santos,"CN=Vera Walsh,OU=Nursing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2022-07-15 17:00,2026-11-27 19:00,2026-11-20 09:00,False,GG-Role-PracticeMgr
+luis.ueda,Luis Ueda,E1015,True,Nursing,Registered Nurse,tina.santos,"CN=Luis Ueda,OU=Nursing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2025-11-17 07:00,2026-11-27 03:00,2026-11-11 09:00,False,GG-Role-Nurse
+felix.walsh,Felix Walsh,E1016,True,Nursing,Registered Nurse,tina.santos,"CN=Felix Walsh,OU=Nursing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2026-03-08 15:00,2026-11-28 18:00,2026-10-29 09:00,False,GG-Role-Nurse
+nina.santos,Nina Santos,E1017,True,Nursing,Registered Nurse,tina.santos,"CN=Nina Santos,OU=Nursing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2022-06-08 22:00,2026-11-30 01:00,2026-11-28 09:00,False,GG-Role-Nurse
+paula.ueda,Paula Ueda,E1018,True,Nursing,Registered Nurse,tina.santos,"CN=Paula Ueda,OU=Nursing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2020-06-17 05:00,2026-11-29 01:00,2026-11-30 09:00,False,GG-Role-Nurse
+elena.diaz,Elena Diaz,E1019,True,Providers,Medical Director,eva.jensen,"CN=Elena Diaz,OU=Providers,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2025-11-23 18:00,2026-11-26 01:00,2026-10-16 09:00,False,GG-Role-Provider
+jon.reyes,Jon Reyes,E1020,True,Providers,Physician,elena.diaz,"CN=Jon Reyes,OU=Providers,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2025-12-15 02:00,2026-11-29 03:00,2026-10-22 09:00,False,GG-Role-Provider
+omar.hughes,Omar Hughes,E1021,True,Providers,Physician,elena.diaz,"CN=Omar Hughes,OU=Providers,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2023-04-05 00:00,2026-11-25 16:00,2026-10-19 09:00,True,GG-Role-Provider
+elena.ortiz,Elena Ortiz,E1022,True,Providers,Physician,elena.diaz,"CN=Elena Ortiz,OU=Providers,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2023-03-08 21:00,2026-11-30 08:00,2026-11-08 09:00,False,GG-Role-Provider
+rosa.jensen,Rosa Jensen,E1023,False,Providers,Physician,elena.diaz,"CN=Rosa Jensen,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2021-04-18 03:00,2026-08-26 09:00,2026-11-03 09:00,False,
+hugo.alvarez,Hugo Alvarez,E1024,True,Providers,Physician,elena.diaz,"CN=Hugo Alvarez,OU=Providers,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2025-12-17 23:00,2026-11-25 17:00,2026-10-14 09:00,False,GG-Role-Provider
+hector.perez,Hector Perez,E1025,True,Providers,Physician,elena.diaz,"CN=Hector Perez,OU=Providers,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2025-08-21 19:00,2026-11-29 17:00,2026-11-04 09:00,False,GG-Role-Provider
+xavier.young,Xavier Young,E1026,True,Providers,Physician,elena.diaz,"CN=Xavier Young,OU=Providers,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2025-01-04 19:00,2026-11-27 21:00,2026-11-13 09:00,False,GG-Role-Provider
+bruno.evans,Bruno Evans,E1027,True,Providers,Physician,elena.diaz,"CN=Bruno Evans,OU=Providers,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2026-03-01 03:00,2026-11-30 22:00,2026-10-14 09:00,False,GG-Role-Provider
+hugo.torres,Hugo Torres,E1028,True,Billing,Billing Specialist,eva.jensen,"CN=Hugo Torres,OU=Billing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2025-03-28 21:00,2026-11-25 02:00,2026-11-14 09:00,False,GG-Role-Billing
+ana.nguyen,Ana Nguyen,E1029,False,Billing,Billing Specialist,eva.jensen,"CN=Ana Nguyen,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2025-04-22 15:00,2026-05-05 09:00,2026-10-10 09:00,False,
+bruno.jensen,Bruno Jensen,E1030,True,Billing,Billing Specialist,eva.jensen,"CN=Bruno Jensen,OU=Billing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2022-06-13 05:00,2026-11-29 18:00,2026-09-29 09:00,False,GG-Role-Billing
+paula.castro,Paula Castro,E1031,True,Billing,Billing Specialist,eva.jensen,"CN=Paula Castro,OU=Billing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2024-11-15 02:00,2026-11-26 21:00,2026-11-26 09:00,False,GG-Role-Billing
+bruno.garcia,Bruno Garcia,E1032,True,Billing,Billing Specialist,eva.jensen,"CN=Bruno Garcia,OU=Billing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2022-02-26 17:00,2026-11-26 00:00,2026-10-15 09:00,False,GG-Role-Billing
+wendy.walsh,Wendy Walsh,E1033,True,Billing,Billing Specialist,eva.jensen,"CN=Wendy Walsh,OU=Billing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2023-12-17 01:00,2026-11-28 17:00,2026-10-17 09:00,False,GG-Role-Billing
+eva.jensen,Eva Jensen,E1034,True,Management,Practice Administrator,,"CN=Eva Jensen,OU=Management,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2020-06-22 12:00,2026-11-29 08:00,2026-11-03 09:00,False,GG-Role-PracticeMgr
+tina.santos,Tina Santos,E1035,True,Management,Operations Manager,eva.jensen,"CN=Tina Santos,OU=Management,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2022-08-04 19:00,2026-12-01 09:00,2026-10-20 09:00,False,GG-Role-PracticeMgr
+dario.flores,Dario Flores,E1036,True,IT,IT Administrator,tina.santos,"CN=Dario Flores,OU=IT,OU=Lakeside,DC=lakeside,DC=lab",2025-08-13 14:00,2026-12-01 02:00,2026-11-19 09:00,False,
+wendy.zamora,Wendy Zamora,E1037,True,IT,IT Administrator,tina.santos,"CN=Wendy Zamora,OU=IT,OU=Lakeside,DC=lakeside,DC=lab",2020-07-20 00:00,2026-12-01 09:00,2026-11-19 09:00,False,
+paula.young,Paula Young,E1038,True,IT,IT Administrator,tina.santos,"CN=Paula Young,OU=IT,OU=Lakeside,DC=lakeside,DC=lab",2023-11-14 06:00,2026-12-01 00:00,2026-09-22 09:00,False,
+maria.lopez,Maria Lopez,E1039,True,FrontDesk,Patient Services Rep,tina.santos,"CN=Maria Lopez,OU=FrontDesk,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2025-02-13 11:00,2026-11-30 23:00,2026-11-23 09:00,False,GG-Role-FrontDesk
+dr.kevin.shah,Kevin Shah,E1040,True,Providers,Physician,elena.diaz,"CN=Kevin Shah,OU=Providers,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2023-08-25 07:00,2026-11-30 13:00,2026-10-01 09:00,False,GG-Role-Provider
+temp.contractor,Temp Contractor,E1041,False,Billing,Billing Contractor,eva.jensen,"CN=Temp Contractor,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2024-06-26 05:00,2026-11-03 00:00,2026-10-20 09:00,False,
+adm-dario.flores,Dario Flores (admin),,True,,,,"CN=Dario Flores (admin),OU=Admins,OU=IT,OU=Lakeside,DC=lakeside,DC=lab",2025-04-10 09:00,2026-11-29 21:00,2026-02-04 09:00,False,GG-Role-ITAdmin;Domain Admins;Administrators
+adm-wendy.zamora,Wendy Zamora (admin),,True,,,,"CN=Wendy Zamora (admin),OU=Admins,OU=IT,OU=Lakeside,DC=lakeside,DC=lab",2025-04-10 09:00,2026-12-01 01:00,2026-02-04 09:00,False,GG-Role-ITAdmin;Domain Admins;Administrators
+adm-paula.young,Paula Young (admin),,True,,,,"CN=Paula Young (admin),OU=Admins,OU=IT,OU=Lakeside,DC=lakeside,DC=lab",2025-04-10 09:00,2026-11-30 20:00,2026-02-04 09:00,False,GG-Role-ITAdmin;GG-Priv-SQLAdmin
+bg-emergency-01,Break Glass 01,,True,,,,"CN=Break Glass 01,OU=Admins,OU=IT,OU=Lakeside,DC=lakeside,DC=lab",2025-10-27 09:00,,2026-02-04 09:00,True,GG-Priv-BreakGlass
+bg-emergency-02,Break Glass 02,,True,,,,"CN=Break Glass 02,OU=Admins,OU=IT,OU=Lakeside,DC=lakeside,DC=lab",2025-10-27 09:00,,2026-02-04 09:00,True,GG-Priv-BreakGlass
+svc-backup,Backup Service,,True,,,,"CN=Backup Service,OU=ServiceAccounts,OU=Lakeside,DC=lakeside,DC=lab",2024-06-14 09:00,2026-12-01 01:00,2026-02-04 09:00,True,Backup Operators
+celia.nguyen,Celia Nguyen,E1042,False,Nursing,Registered Nurse,tina.santos,"CN=Celia Nguyen,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2024-03-20 01:00,2026-10-02 00:00,2026-11-04 09:00,False,
+carla.ortiz,Carla Ortiz,E1043,False,FrontDesk,Patient Services Rep,tina.santos,"CN=Carla Ortiz,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2022-03-28 09:00,2026-09-24 06:00,2026-11-19 09:00,False,
+yara.vargas,Yara Vargas,E1044,False,Billing,Billing Specialist,eva.jensen,"CN=Yara Vargas,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2023-01-06 01:00,2026-09-20 06:00,2026-10-17 09:00,False,
+alma.santos,Alma Santos,E1045,False,Nursing,Registered Nurse,tina.santos,"CN=Alma Santos,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2022-07-25 23:00,2026-10-22 06:00,2026-10-12 09:00,False,
+sara.alvarez,Sara Alvarez,E1046,False,Providers,Physician,elena.diaz,"CN=Sara Alvarez,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2022-11-15 14:00,2026-11-05 04:00,2026-11-02 09:00,False,
+pablo.zamora,Pablo Zamora,E1047,False,FrontDesk,Patient Services Rep,tina.santos,"CN=Pablo Zamora,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2020-09-29 07:00,2026-10-12 00:00,2026-10-02 09:00,False,
+olga.alvarez,Olga Alvarez,E1048,False,Nursing,Registered Nurse,tina.santos,"CN=Olga Alvarez,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2023-09-01 18:00,2026-11-25 03:00,2026-11-06 09:00,False,
+iris.hughes,Iris Hughes,E1049,False,FrontDesk,Patient Services Rep,tina.santos,"CN=Iris Hughes,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2023-11-23 18:00,2026-11-29 03:00,2026-10-29 09:00,False,
+frontdesk,Front Desk,,False,,,,"CN=Front Desk,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2022-10-23 09:00,2026-12-01 04:00,2026-02-04 09:00,True,
+billing.temp,Billing Temp,,False,,,,"CN=Billing Temp,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2025-07-19 09:00,2026-11-16 09:00,2026-02-04 09:00,True,
+old.scanner,Old Scanner,,False,,,,"CN=Old Scanner,OU=Disabled,OU=Lakeside,DC=lakeside,DC=lab",2024-06-14 09:00,2026-02-04 09:00,2026-02-04 09:00,True,
+hugo.hughes,Hugo Hughes,E1050,False,Nursing,,,"CN=Hugo Hughes,OU=Nursing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2026-12-01 10:32,,,False,GG-Role-Nurse
+sam.cruz,Sam Cruz,E1051,False,FrontDesk,,,"CN=Sam Cruz,OU=FrontDesk,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2026-12-01 10:36,,,False,GG-Role-FrontDesk
+yara.ortiz,Yara Ortiz,E1052,False,Billing,,,"CN=Yara Ortiz,OU=Billing,OU=Staff,OU=Lakeside,DC=lakeside,DC=lab",2026-12-01 10:40,,,False,GG-Role-Billing

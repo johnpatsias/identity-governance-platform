@@ -1,0 +1,7 @@
+Campaign,Reviewer,Role,RiskTier,Members,System,Permission,Access,DataClass,Decision,Comment,ReviewedOn
+2026Q4,eva.jensen,Billing,elevated,9,SQL01 LakesideEHR,role_billing: read billing.*,read,Financial,,,
+2026Q4,eva.jensen,Billing,elevated,9,SQL01 LakesideEHR,role_billing: read patient billing fields incl. full birth date,read,PII,,,
+2026Q4,eva.jensen,Billing,elevated,9,SQL01 LakesideEHR,role_billing: write claims,write,Financial,,,
+2026Q4,eva.jensen,Billing,elevated,9,SQL01 LakesideEHR,Diagnosis text masked except codes,masked,PHI,,,
+2026Q4,eva.jensen,PracticeMgr,elevated,3,SQL01 LakesideEHR,"role_reporting: read aggregate views, no full SSN",read,PHI (aggregate),,,
+2026Q4,eva.jensen,BreakGlass,privileged,2,SQL01 LakesideEHR,role_breakglass: read clinical.* unfiltered; Wazuh alert level 12 on use,read,PHI,,,

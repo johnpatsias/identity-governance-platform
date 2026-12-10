@@ -1,0 +1,1474 @@
+{
+  "org": "Lakeside Family Clinic (fictional lab)",
+  "as_of": "2026-12-01 09:00",
+  "campaign": "2026Q4",
+  "policy": {
+    "stale_days": 90,
+    "new_account_grace_days": 14,
+    "leaver_sla_hours": 24,
+    "joiner_lead_days": 7,
+    "certification_interval_days": 90,
+    "business_hours": [
+      7,
+      19
+    ],
+    "fallback_reviewer": ""
+  },
+  "kpis": {
+    "controls_total": 12,
+    "controls_passed": 2,
+    "enabled_accounts": 52,
+    "privileged_accounts": 8,
+    "leaver_on_time_rate": 0.5555555555555556,
+    "leaver_sla_hours": 24,
+    "median_hours_to_disable": 5.0,
+    "unapproved_privileged": 2,
+    "certification_completion": 0.8392857142857143,
+    "planned_actions": 25,
+    "findings": 26,
+    "role_findings": 8,
+    "sod_conflicts": 3,
+    "roles_certified": 8,
+    "roles_total": 8
+  },
+  "controls": [
+    {
+      "id": "IG-01",
+      "name": "Leavers lose access within the SLA",
+      "status": "fail",
+      "measure": "5 of 9 leavers disabled within 24h; 1 late; 3 still enabled; median 5.0h",
+      "hipaa": [
+        "164.308(a)(3)(ii)(C) Termination procedures"
+      ],
+      "pci": [
+        "8.2.5 Access for terminated users revoked immediately"
+      ],
+      "evidence": [
+        "temp.contractor: 988.0h since termination",
+        "olga.alvarez: 148.0h since termination",
+        "iris.hughes: 52.0h since termination"
+      ]
+    },
+    {
+      "id": "IG-02",
+      "name": "Joiners get only their role's access, from an HR record",
+      "status": "pass",
+      "measure": "3 new hires planned from HR with role-matrix groups; no access without an HR record",
+      "hipaa": [
+        "164.308(a)(4)(ii)(B) Access authorization"
+      ],
+      "pci": [
+        "7.2.2 Access assigned by job function and least privilege",
+        "8.2.4 User ID changes authorized"
+      ],
+      "evidence": [
+        "hugo.hughes: GG-Role-Nurse (enable 2026-12-02)",
+        "sam.cruz: GG-Role-FrontDesk (enable 2026-12-03)",
+        "yara.ortiz: GG-Role-Billing (enable 2026-12-04)"
+      ]
+    },
+    {
+      "id": "IG-03",
+      "name": "Movers' old access is removed when their role changes",
+      "status": "fail",
+      "measure": "2 role changes in HR not yet applied in AD",
+      "hipaa": [
+        "164.308(a)(4)(ii)(C) Access establishment and modification"
+      ],
+      "pci": [
+        "8.2.4 User ID changes authorized"
+      ],
+      "evidence": [
+        "hugo.garcia: Department changed from FrontDesk to Billing; remove GG-Role-FrontDesk",
+        "vera.walsh: Department changed from Nursing to Management; remove GG-Role-Nurse"
+      ]
+    },
+    {
+      "id": "IG-04",
+      "name": "Inactive accounts disabled within 90 days",
+      "status": "fail",
+      "measure": "5 enabled accounts inactive past the limit",
+      "hipaa": [
+        "164.308(a)(4)(ii)(C) Access establishment and modification"
+      ],
+      "pci": [
+        "8.2.6 Inactive accounts removed or disabled within 90 days"
+      ],
+      "evidence": [
+        "ana.nguyen: No sign-in for 210 days (limit 90)",
+        "old.scanner: No sign-in for 300 days (limit 90)",
+        "rosa.jensen: No sign-in for 97 days (limit 90)",
+        "victor.abbott: No sign-in for 92 days (limit 90)",
+        "zoe.quintero: No sign-in for 131 days (limit 90)"
+      ]
+    },
+    {
+      "id": "IG-05",
+      "name": "Every account belongs to one known person",
+      "status": "fail",
+      "measure": "3 enabled accounts with no HR owner or a shared name",
+      "hipaa": [
+        "164.312(a)(2)(i) Unique user identification"
+      ],
+      "pci": [
+        "8.2.1 Unique ID for every user",
+        "8.2.2 Shared accounts only by exception"
+      ],
+      "evidence": [
+        "billing.temp: Enabled, no matching HR record",
+        "billing.temp: Name looks shared or generic; actions can't be tied to one person",
+        "frontdesk: Enabled, no matching HR record",
+        "frontdesk: Name looks shared or generic; actions can't be tied to one person",
+        "old.scanner: Enabled, no matching HR record",
+        "old.scanner: Name looks shared or generic; actions can't be tied to one person"
+      ]
+    },
+    {
+      "id": "IG-06",
+      "name": "Access matches the role (least privilege)",
+      "status": "fail",
+      "measure": "5 accounts with groups beyond their role",
+      "hipaa": [
+        "164.308(a)(4)(ii)(B) Access authorization"
+      ],
+      "pci": [
+        "7.2.2 Access assigned by job function and least privilege"
+      ],
+      "evidence": [
+        "bruno.garcia: Groups beyond the Billing role: GG-Priv-SQLAdmin",
+        "hugo.torres: Groups beyond the Billing role: Domain Admins",
+        "bruno.jensen: Groups beyond the Billing role: GG-Role-PracticeMgr",
+        "ines.flores: Groups beyond the FrontDesk role: GG-Role-Referrals",
+        "victor.hughes: Groups beyond the FrontDesk role: GG-Role-Billing"
+      ]
+    },
+    {
+      "id": "IG-07",
+      "name": "Periodic access review completed",
+      "status": "fail",
+      "measure": "47 of 56 entitlements decided (84%); 10 revoked; 1 problem",
+      "hipaa": [
+        "164.308(a)(4)(ii)(C) Access establishment and modification",
+        "164.308(a)(3)(ii)(B) Workforce clearance procedure"
+      ],
+      "pci": [
+        "7.2.4 User accounts and access reviewed at least every six months"
+      ],
+      "evidence": [
+        "Not returned or incomplete: elena.diaz",
+        "billing.temp / GG-Role-Billing: Kept against a Revoke suggestion with no reason given"
+      ]
+    },
+    {
+      "id": "IG-08",
+      "name": "Privileged group changes are approved",
+      "status": "fail",
+      "measure": "5 privileged changes logged, 3 with a ticket; 2 unapproved memberships in place now, 2 unapproved adds in the log",
+      "hipaa": [
+        "164.308(a)(3)(ii)(A) Authorization and/or supervision"
+      ],
+      "pci": [
+        "8.2.4 User ID changes authorized",
+        "10.2.1.5 Account and privilege changes logged"
+      ],
+      "evidence": [
+        "Domain Admins / hugo.torres: Current member is not in the approved baseline or any approved change",
+        "Domain Admins / hugo.torres: Event 4728: no approved change ticket; outside business hours; made from day-to-day account wendy.zamora",
+        "GG-Priv-SQLAdmin / bruno.garcia: Current member is not in the approved baseline or any approved change",
+        "GG-Priv-SQLAdmin / bruno.garcia: Event 4728: no approved change ticket; outside business hours"
+      ]
+    },
+    {
+      "id": "IG-09",
+      "name": "Admin rights only on separate admin accounts",
+      "status": "fail",
+      "measure": "2 day-to-day accounts hold privileged groups",
+      "hipaa": [
+        "164.308(a)(4)(ii)(B) Access authorization"
+      ],
+      "pci": [
+        "7.2.2 Access assigned by job function and least privilege"
+      ],
+      "evidence": [
+        "bruno.garcia: Day-to-day account holds GG-Priv-SQLAdmin; use a separate adm- account",
+        "hugo.torres: Day-to-day account holds Domain Admins; use a separate adm- account"
+      ]
+    },
+    {
+      "id": "IG-10",
+      "name": "Account and privilege activity is reviewed",
+      "status": "pass",
+      "measure": "17 security events reviewed; 2 alerts raised",
+      "hipaa": [
+        "164.308(a)(1)(ii)(D) Information system activity review",
+        "164.312(b) Audit controls"
+      ],
+      "pci": [
+        "10.4.1 Audit logs reviewed",
+        "10.2.1.5 Account and privilege changes logged"
+      ],
+      "evidence": [
+        "2026-11-01 09:00 GG-Priv-SQLAdmin / bruno.garcia: Event 4728: no approved change ticket; outside business hours",
+        "2026-11-28 02:14 Domain Admins / hugo.torres: Event 4728: no approved change ticket; outside business hours; made from day-to-day account wendy.zamora"
+      ]
+    },
+    {
+      "id": "IG-11",
+      "name": "Roles are owned, defined and certified",
+      "status": "fail",
+      "measure": "8 roles: 7 with an active owner, 8 certified within the interval; 1 shadow role groups; 3 ineligible members; owner review 15/17 lines (88%), 1 change requests",
+      "hipaa": [
+        "164.308(a)(4)(ii)(B) Access authorization",
+        "164.308(a)(4)(ii)(C) Access establishment and modification"
+      ],
+      "pci": [
+        "7.2.1 Access control model defined",
+        "7.2.3 Privileges approved by authorized personnel"
+      ],
+      "evidence": [
+        "bruno.garcia: SQLAdmin may only be held by an adm- account",
+        "Nurse: Owner celia.nguyen is no longer employed; nobody is accountable for this role",
+        "bruno.jensen: PracticeMgr is not for Billing staff",
+        "victor.hughes: Billing is not for FrontDesk staff",
+        "GG-Role-Referrals: Not in the role catalog, so nobody owns or reviews it; held by ines.flores",
+        "Role review still open: Provider",
+        "Change requested on Billing: role_billing: read patient billing fields incl. full birth date (Billing needs year of birth for eligibility checks only; mask the full date)"
+      ]
+    },
+    {
+      "id": "IG-12",
+      "name": "No one holds conflicting roles (separation of duties)",
+      "status": "fail",
+      "measure": "3 conflicts across 3 people",
+      "hipaa": [
+        "164.308(a)(3)(ii)(A) Authorization and/or supervision",
+        "164.308(a)(4)(ii)(B) Access authorization"
+      ],
+      "pci": [
+        "7.2.2 Access assigned by job function and least privilege"
+      ],
+      "evidence": [
+        "bruno.garcia: SOD-03: holds SQLAdmin and Billing (bruno.garcia). A DBA who also works in the data could change records and the audit trail that shows it.",
+        "victor.hughes: SOD-01: holds FrontDesk and Billing (victor.hughes). One person could register a patient visit and post its payment, hiding a skimmed copay.",
+        "bruno.jensen: SOD-02: holds Billing and PracticeMgr (bruno.jensen). One person could post write-offs and approve the reports that should catch them."
+      ]
+    }
+  ],
+  "jml_plan": [
+    {
+      "action": "DISABLE",
+      "sam": "temp.contractor",
+      "name": "Temp Contractor",
+      "reason": "Terminated in HR, still enabled in AD",
+      "employee_id": "E1041",
+      "target_ou": "OU=Disabled,OU=Lakeside",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-Billing"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": 988.0
+    },
+    {
+      "action": "DISABLE",
+      "sam": "olga.alvarez",
+      "name": "Olga Alvarez",
+      "reason": "Terminated in HR, still enabled in AD",
+      "employee_id": "E1048",
+      "target_ou": "OU=Disabled,OU=Lakeside",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-Nurse"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": 148.0
+    },
+    {
+      "action": "DISABLE",
+      "sam": "iris.hughes",
+      "name": "Iris Hughes",
+      "reason": "Terminated in HR, still enabled in AD",
+      "employee_id": "E1049",
+      "target_ou": "OU=Disabled,OU=Lakeside",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-FrontDesk"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": 52.0
+    },
+    {
+      "action": "DISABLE",
+      "sam": "ana.nguyen",
+      "name": "Ana Nguyen",
+      "reason": "No sign-in for 210 days (limit 90)",
+      "employee_id": "E1029",
+      "target_ou": "OU=Disabled,OU=Lakeside",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-Billing"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "DISABLE",
+      "sam": "old.scanner",
+      "name": "Old Scanner",
+      "reason": "No sign-in for 300 days (limit 90)",
+      "employee_id": "",
+      "target_ou": "OU=Disabled,OU=Lakeside",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-FrontDesk"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "DISABLE",
+      "sam": "rosa.jensen",
+      "name": "Rosa Jensen",
+      "reason": "No sign-in for 97 days (limit 90)",
+      "employee_id": "E1023",
+      "target_ou": "OU=Disabled,OU=Lakeside",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-Provider"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "DISABLE",
+      "sam": "victor.abbott",
+      "name": "Victor Abbott",
+      "reason": "No sign-in for 92 days (limit 90)",
+      "employee_id": "E1008",
+      "target_ou": "OU=Disabled,OU=Lakeside",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-FrontDesk"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "DISABLE",
+      "sam": "zoe.quintero",
+      "name": "Zoe Quintero",
+      "reason": "No sign-in for 131 days (limit 90)",
+      "employee_id": "E1011",
+      "target_ou": "OU=Disabled,OU=Lakeside",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-Nurse"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "CREATE",
+      "sam": "hugo.hughes",
+      "name": "Hugo Hughes",
+      "reason": "New hire in HR with no AD account",
+      "employee_id": "E1050",
+      "target_ou": "OU=Nursing,OU=Staff,OU=Lakeside",
+      "groups_add": [
+        "GG-Role-Nurse"
+      ],
+      "groups_remove": [],
+      "enable_on": "2026-12-02",
+      "department": "Nursing",
+      "overdue_hours": null
+    },
+    {
+      "action": "CREATE",
+      "sam": "sam.cruz",
+      "name": "Sam Cruz",
+      "reason": "New hire in HR with no AD account",
+      "employee_id": "E1051",
+      "target_ou": "OU=FrontDesk,OU=Staff,OU=Lakeside",
+      "groups_add": [
+        "GG-Role-FrontDesk"
+      ],
+      "groups_remove": [],
+      "enable_on": "2026-12-03",
+      "department": "FrontDesk",
+      "overdue_hours": null
+    },
+    {
+      "action": "CREATE",
+      "sam": "yara.ortiz",
+      "name": "Yara Ortiz",
+      "reason": "New hire in HR with no AD account",
+      "employee_id": "E1052",
+      "target_ou": "OU=Billing,OU=Staff,OU=Lakeside",
+      "groups_add": [
+        "GG-Role-Billing"
+      ],
+      "groups_remove": [],
+      "enable_on": "2026-12-04",
+      "department": "Billing",
+      "overdue_hours": null
+    },
+    {
+      "action": "MOVE",
+      "sam": "hugo.garcia",
+      "name": "Hugo Garcia",
+      "reason": "Department changed from FrontDesk to Billing",
+      "employee_id": "E1004",
+      "target_ou": "OU=Billing,OU=Staff,OU=Lakeside",
+      "groups_add": [
+        "GG-Role-Billing"
+      ],
+      "groups_remove": [
+        "GG-Role-FrontDesk"
+      ],
+      "enable_on": "",
+      "department": "Billing",
+      "overdue_hours": null
+    },
+    {
+      "action": "MOVE",
+      "sam": "vera.walsh",
+      "name": "Vera Walsh",
+      "reason": "Department changed from Nursing to Management",
+      "employee_id": "E1014",
+      "target_ou": "OU=Management,OU=Staff,OU=Lakeside",
+      "groups_add": [
+        "GG-Role-PracticeMgr"
+      ],
+      "groups_remove": [
+        "GG-Role-Nurse"
+      ],
+      "enable_on": "",
+      "department": "Management",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVIEW",
+      "sam": "billing.temp",
+      "name": "Billing Temp",
+      "reason": "Enabled account with no HR record (orphan or shared)",
+      "employee_id": "",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVIEW",
+      "sam": "frontdesk",
+      "name": "Front Desk",
+      "reason": "Enabled account with no HR record (orphan or shared)",
+      "employee_id": "",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVOKE",
+      "sam": "bruno.garcia",
+      "name": "Bruno Garcia",
+      "reason": "Revoked in access review 2026Q4",
+      "employee_id": "",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Priv-SQLAdmin"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVOKE",
+      "sam": "bruno.jensen",
+      "name": "Bruno Jensen",
+      "reason": "Revoked in access review 2026Q4",
+      "employee_id": "",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-PracticeMgr"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVOKE",
+      "sam": "frontdesk",
+      "name": "Front Desk",
+      "reason": "Revoked in access review 2026Q4",
+      "employee_id": "",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-FrontDesk"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVOKE",
+      "sam": "hugo.torres",
+      "name": "Hugo Torres",
+      "reason": "Revoked in access review 2026Q4",
+      "employee_id": "",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [
+        "Domain Admins"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVOKE",
+      "sam": "ines.flores",
+      "name": "Ines Flores",
+      "reason": "Revoked in access review 2026Q4",
+      "employee_id": "",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-Referrals"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVOKE",
+      "sam": "iris.hughes",
+      "name": "Iris Hughes",
+      "reason": "Revoked in access review 2026Q4",
+      "employee_id": "",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-FrontDesk"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVOKE",
+      "sam": "old.scanner",
+      "name": "Old Scanner",
+      "reason": "Revoked in access review 2026Q4",
+      "employee_id": "",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-FrontDesk"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVOKE",
+      "sam": "olga.alvarez",
+      "name": "Olga Alvarez",
+      "reason": "Revoked in access review 2026Q4",
+      "employee_id": "",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-Nurse"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVOKE",
+      "sam": "temp.contractor",
+      "name": "Temp Contractor",
+      "reason": "Revoked in access review 2026Q4",
+      "employee_id": "",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-Billing"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    },
+    {
+      "action": "REVOKE",
+      "sam": "victor.hughes",
+      "name": "Victor Hughes",
+      "reason": "Revoked in access review 2026Q4",
+      "employee_id": "",
+      "target_ou": "",
+      "groups_add": [],
+      "groups_remove": [
+        "GG-Role-Billing"
+      ],
+      "enable_on": "",
+      "department": "",
+      "overdue_hours": null
+    }
+  ],
+  "deprovisioning": {
+    "leavers": 9,
+    "disabled_on_time": 5,
+    "disabled_late": 1,
+    "still_enabled": 3,
+    "median_hours": 5.0,
+    "max_hours": 52.0,
+    "sla_hours": 24,
+    "on_time_rate": 0.556
+  },
+  "findings": [
+    {
+      "check": "logon_after_termination",
+      "severity": "critical",
+      "sam": "temp.contractor",
+      "detail": "Signed in 2026-11-03 00:00, after termination",
+      "items": []
+    },
+    {
+      "check": "terminated_enabled",
+      "severity": "critical",
+      "sam": "iris.hughes",
+      "detail": "Terminated 2026-11-29, still enabled",
+      "items": []
+    },
+    {
+      "check": "terminated_enabled",
+      "severity": "critical",
+      "sam": "olga.alvarez",
+      "detail": "Terminated 2026-11-25, still enabled",
+      "items": []
+    },
+    {
+      "check": "terminated_enabled",
+      "severity": "critical",
+      "sam": "temp.contractor",
+      "detail": "Terminated 2026-10-21, still enabled",
+      "items": []
+    },
+    {
+      "check": "excess_entitlement",
+      "severity": "high",
+      "sam": "bruno.garcia",
+      "detail": "Groups beyond the Billing role: GG-Priv-SQLAdmin",
+      "items": [
+        "GG-Priv-SQLAdmin"
+      ]
+    },
+    {
+      "check": "excess_entitlement",
+      "severity": "high",
+      "sam": "hugo.torres",
+      "detail": "Groups beyond the Billing role: Domain Admins",
+      "items": [
+        "Domain Admins"
+      ]
+    },
+    {
+      "check": "orphan_account",
+      "severity": "high",
+      "sam": "billing.temp",
+      "detail": "Enabled, no matching HR record",
+      "items": []
+    },
+    {
+      "check": "orphan_account",
+      "severity": "high",
+      "sam": "frontdesk",
+      "detail": "Enabled, no matching HR record",
+      "items": []
+    },
+    {
+      "check": "orphan_account",
+      "severity": "high",
+      "sam": "old.scanner",
+      "detail": "Enabled, no matching HR record",
+      "items": []
+    },
+    {
+      "check": "privileged_daily_account",
+      "severity": "high",
+      "sam": "bruno.garcia",
+      "detail": "Day-to-day account holds GG-Priv-SQLAdmin; use a separate adm- account",
+      "items": [
+        "GG-Priv-SQLAdmin"
+      ]
+    },
+    {
+      "check": "privileged_daily_account",
+      "severity": "high",
+      "sam": "hugo.torres",
+      "detail": "Day-to-day account holds Domain Admins; use a separate adm- account",
+      "items": [
+        "Domain Admins"
+      ]
+    },
+    {
+      "check": "shared_or_generic",
+      "severity": "high",
+      "sam": "billing.temp",
+      "detail": "Name looks shared or generic; actions can't be tied to one person",
+      "items": []
+    },
+    {
+      "check": "shared_or_generic",
+      "severity": "high",
+      "sam": "frontdesk",
+      "detail": "Name looks shared or generic; actions can't be tied to one person",
+      "items": []
+    },
+    {
+      "check": "shared_or_generic",
+      "severity": "high",
+      "sam": "old.scanner",
+      "detail": "Name looks shared or generic; actions can't be tied to one person",
+      "items": []
+    },
+    {
+      "check": "stale_account",
+      "severity": "high",
+      "sam": "ana.nguyen",
+      "detail": "No sign-in for 210 days (limit 90)",
+      "items": []
+    },
+    {
+      "check": "stale_account",
+      "severity": "high",
+      "sam": "old.scanner",
+      "detail": "No sign-in for 300 days (limit 90)",
+      "items": []
+    },
+    {
+      "check": "excess_entitlement",
+      "severity": "medium",
+      "sam": "bruno.jensen",
+      "detail": "Groups beyond the Billing role: GG-Role-PracticeMgr",
+      "items": [
+        "GG-Role-PracticeMgr"
+      ]
+    },
+    {
+      "check": "excess_entitlement",
+      "severity": "medium",
+      "sam": "ines.flores",
+      "detail": "Groups beyond the FrontDesk role: GG-Role-Referrals",
+      "items": [
+        "GG-Role-Referrals"
+      ]
+    },
+    {
+      "check": "excess_entitlement",
+      "severity": "medium",
+      "sam": "victor.hughes",
+      "detail": "Groups beyond the FrontDesk role: GG-Role-Billing",
+      "items": [
+        "GG-Role-Billing"
+      ]
+    },
+    {
+      "check": "password_never_expires",
+      "severity": "medium",
+      "sam": "billing.temp",
+      "detail": "PasswordNeverExpires is set",
+      "items": []
+    },
+    {
+      "check": "password_never_expires",
+      "severity": "medium",
+      "sam": "frontdesk",
+      "detail": "PasswordNeverExpires is set",
+      "items": []
+    },
+    {
+      "check": "password_never_expires",
+      "severity": "medium",
+      "sam": "old.scanner",
+      "detail": "PasswordNeverExpires is set",
+      "items": []
+    },
+    {
+      "check": "password_never_expires",
+      "severity": "medium",
+      "sam": "omar.hughes",
+      "detail": "PasswordNeverExpires is set",
+      "items": []
+    },
+    {
+      "check": "stale_account",
+      "severity": "medium",
+      "sam": "rosa.jensen",
+      "detail": "No sign-in for 97 days (limit 90)",
+      "items": []
+    },
+    {
+      "check": "stale_account",
+      "severity": "medium",
+      "sam": "victor.abbott",
+      "detail": "No sign-in for 92 days (limit 90)",
+      "items": []
+    },
+    {
+      "check": "stale_account",
+      "severity": "medium",
+      "sam": "zoe.quintero",
+      "detail": "No sign-in for 131 days (limit 90)",
+      "items": []
+    }
+  ],
+  "privileged_changes": [
+    {
+      "time": "2026-11-01 09:00",
+      "event_id": 4728,
+      "action": "add",
+      "group": "GG-Priv-SQLAdmin",
+      "member": "bruno.garcia",
+      "actor": "adm-paula.young",
+      "ticket": "",
+      "flags": [
+        "outside business hours"
+      ]
+    },
+    {
+      "time": "2026-11-10 14:00",
+      "event_id": 4728,
+      "action": "add",
+      "group": "Backup Operators",
+      "member": "svc-backup",
+      "actor": "adm-dario.flores",
+      "ticket": "CHG-1042",
+      "flags": []
+    },
+    {
+      "time": "2026-11-22 14:00",
+      "event_id": 4728,
+      "action": "add",
+      "group": "Schema Admins",
+      "member": "adm-wendy.zamora",
+      "actor": "adm-dario.flores",
+      "ticket": "CHG-1051",
+      "flags": [
+        "outside business hours"
+      ]
+    },
+    {
+      "time": "2026-11-22 15:00",
+      "event_id": 4729,
+      "action": "remove",
+      "group": "Schema Admins",
+      "member": "adm-wendy.zamora",
+      "actor": "adm-dario.flores",
+      "ticket": "CHG-1051",
+      "flags": [
+        "outside business hours"
+      ]
+    },
+    {
+      "time": "2026-11-28 02:14",
+      "event_id": 4728,
+      "action": "add",
+      "group": "Domain Admins",
+      "member": "hugo.torres",
+      "actor": "wendy.zamora",
+      "ticket": "",
+      "flags": [
+        "outside business hours",
+        "made from day-to-day account wendy.zamora"
+      ]
+    }
+  ],
+  "privileged_alerts": [
+    {
+      "kind": "unapproved_add",
+      "severity": "high",
+      "group": "GG-Priv-SQLAdmin",
+      "member": "bruno.garcia",
+      "when": "2026-11-01 09:00",
+      "actor": "adm-paula.young",
+      "detail": "Event 4728: no approved change ticket; outside business hours"
+    },
+    {
+      "kind": "unapproved_add",
+      "severity": "critical",
+      "group": "Domain Admins",
+      "member": "hugo.torres",
+      "when": "2026-11-28 02:14",
+      "actor": "wendy.zamora",
+      "detail": "Event 4728: no approved change ticket; outside business hours; made from day-to-day account wendy.zamora"
+    }
+  ],
+  "privileged_drift": [
+    {
+      "kind": "unapproved_member",
+      "severity": "critical",
+      "group": "Domain Admins",
+      "member": "hugo.torres",
+      "when": "",
+      "actor": "",
+      "detail": "Current member is not in the approved baseline or any approved change"
+    },
+    {
+      "kind": "unapproved_member",
+      "severity": "high",
+      "group": "GG-Priv-SQLAdmin",
+      "member": "bruno.garcia",
+      "when": "",
+      "actor": "",
+      "detail": "Current member is not in the approved baseline or any approved change"
+    }
+  ],
+  "privileged_summary": {
+    "privileged_accounts": 8,
+    "enabled_accounts": 52,
+    "privileged_share": 0.154,
+    "holders": [
+      "adm-dario.flores",
+      "adm-paula.young",
+      "adm-wendy.zamora",
+      "bg-emergency-01",
+      "bg-emergency-02",
+      "bruno.garcia",
+      "hugo.torres",
+      "svc-backup"
+    ]
+  },
+  "certification": {
+    "campaign": "2026Q4",
+    "total_items": 56,
+    "decided": 47,
+    "kept": 37,
+    "revoked": 10,
+    "reviewers": {
+      "tina.santos": {
+        "items": 33,
+        "decided": 33,
+        "returned": true,
+        "reviewed_on": "2026-11-27 11:21"
+      },
+      "eva.jensen": {
+        "items": 14,
+        "decided": 14,
+        "returned": true,
+        "reviewed_on": "2026-11-27 09:42"
+      },
+      "elena.diaz": {
+        "items": 9,
+        "decided": 0,
+        "returned": false,
+        "reviewed_on": ""
+      }
+    },
+    "problems": [
+      {
+        "file": "2026Q4_tina.santos.csv",
+        "sam": "billing.temp",
+        "entitlement": "GG-Role-Billing",
+        "problem": "Kept against a Revoke suggestion with no reason given"
+      }
+    ],
+    "revocations": [
+      {
+        "action": "REVOKE",
+        "sam": "bruno.garcia",
+        "name": "Bruno Garcia",
+        "reason": "Revoked in access review 2026Q4",
+        "employee_id": "",
+        "target_ou": "",
+        "groups_add": [],
+        "groups_remove": [
+          "GG-Priv-SQLAdmin"
+        ],
+        "enable_on": "",
+        "department": "",
+        "overdue_hours": null
+      },
+      {
+        "action": "REVOKE",
+        "sam": "bruno.jensen",
+        "name": "Bruno Jensen",
+        "reason": "Revoked in access review 2026Q4",
+        "employee_id": "",
+        "target_ou": "",
+        "groups_add": [],
+        "groups_remove": [
+          "GG-Role-PracticeMgr"
+        ],
+        "enable_on": "",
+        "department": "",
+        "overdue_hours": null
+      },
+      {
+        "action": "REVOKE",
+        "sam": "frontdesk",
+        "name": "Front Desk",
+        "reason": "Revoked in access review 2026Q4",
+        "employee_id": "",
+        "target_ou": "",
+        "groups_add": [],
+        "groups_remove": [
+          "GG-Role-FrontDesk"
+        ],
+        "enable_on": "",
+        "department": "",
+        "overdue_hours": null
+      },
+      {
+        "action": "REVOKE",
+        "sam": "hugo.torres",
+        "name": "Hugo Torres",
+        "reason": "Revoked in access review 2026Q4",
+        "employee_id": "",
+        "target_ou": "",
+        "groups_add": [],
+        "groups_remove": [
+          "Domain Admins"
+        ],
+        "enable_on": "",
+        "department": "",
+        "overdue_hours": null
+      },
+      {
+        "action": "REVOKE",
+        "sam": "ines.flores",
+        "name": "Ines Flores",
+        "reason": "Revoked in access review 2026Q4",
+        "employee_id": "",
+        "target_ou": "",
+        "groups_add": [],
+        "groups_remove": [
+          "GG-Role-Referrals"
+        ],
+        "enable_on": "",
+        "department": "",
+        "overdue_hours": null
+      },
+      {
+        "action": "REVOKE",
+        "sam": "iris.hughes",
+        "name": "Iris Hughes",
+        "reason": "Revoked in access review 2026Q4",
+        "employee_id": "",
+        "target_ou": "",
+        "groups_add": [],
+        "groups_remove": [
+          "GG-Role-FrontDesk"
+        ],
+        "enable_on": "",
+        "department": "",
+        "overdue_hours": null
+      },
+      {
+        "action": "REVOKE",
+        "sam": "old.scanner",
+        "name": "Old Scanner",
+        "reason": "Revoked in access review 2026Q4",
+        "employee_id": "",
+        "target_ou": "",
+        "groups_add": [],
+        "groups_remove": [
+          "GG-Role-FrontDesk"
+        ],
+        "enable_on": "",
+        "department": "",
+        "overdue_hours": null
+      },
+      {
+        "action": "REVOKE",
+        "sam": "olga.alvarez",
+        "name": "Olga Alvarez",
+        "reason": "Revoked in access review 2026Q4",
+        "employee_id": "",
+        "target_ou": "",
+        "groups_add": [],
+        "groups_remove": [
+          "GG-Role-Nurse"
+        ],
+        "enable_on": "",
+        "department": "",
+        "overdue_hours": null
+      },
+      {
+        "action": "REVOKE",
+        "sam": "temp.contractor",
+        "name": "Temp Contractor",
+        "reason": "Revoked in access review 2026Q4",
+        "employee_id": "",
+        "target_ou": "",
+        "groups_add": [],
+        "groups_remove": [
+          "GG-Role-Billing"
+        ],
+        "enable_on": "",
+        "department": "",
+        "overdue_hours": null
+      },
+      {
+        "action": "REVOKE",
+        "sam": "victor.hughes",
+        "name": "Victor Hughes",
+        "reason": "Revoked in access review 2026Q4",
+        "employee_id": "",
+        "target_ou": "",
+        "groups_add": [],
+        "groups_remove": [
+          "GG-Role-Billing"
+        ],
+        "enable_on": "",
+        "department": "",
+        "overdue_hours": null
+      }
+    ],
+    "evidence": [
+      {
+        "file": "2026Q4_eva.jensen.csv",
+        "sha256": "9851a6997221d5d1d036d0d99b706d42785fb285d0ca683fe02b56ca6c96cc63",
+        "bytes": 1684
+      },
+      {
+        "file": "2026Q4_tina.santos.csv",
+        "sha256": "b0797b7d007bfcf038e2314624ec42a771b2b2af2f5922eb855413b65dc98650",
+        "bytes": 3696
+      }
+    ],
+    "completion": 0.839
+  },
+  "roles": [
+    {
+      "role": "FrontDesk",
+      "group": "GG-Role-FrontDesk",
+      "owner": "tina.santos",
+      "risk": "standard",
+      "eligible": [
+        "FrontDesk"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 12,
+      "permissions": [
+        {
+          "Role": "FrontDesk",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_frontdesk: read patient demographics",
+          "Access": "read",
+          "DataClass": "PII"
+        },
+        {
+          "Role": "FrontDesk",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_frontdesk: read encounter schedule fields",
+          "Access": "read",
+          "DataClass": "PHI"
+        },
+        {
+          "Role": "FrontDesk",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_frontdesk: write scheduling",
+          "Access": "write",
+          "DataClass": "PHI"
+        },
+        {
+          "Role": "FrontDesk",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "SSN, income and coverage masked",
+          "Access": "masked",
+          "DataClass": "PII"
+        }
+      ]
+    },
+    {
+      "role": "Nurse",
+      "group": "GG-Role-Nurse",
+      "owner": "celia.nguyen",
+      "risk": "elevated",
+      "eligible": [
+        "Nursing"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 11,
+      "permissions": [
+        {
+          "Role": "Nurse",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_clinical: read clinical.* for own care-team patients (row-level security)",
+          "Access": "read",
+          "DataClass": "PHI"
+        },
+        {
+          "Role": "Nurse",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_clinical: write notes and orders",
+          "Access": "write",
+          "DataClass": "PHI"
+        }
+      ]
+    },
+    {
+      "role": "Provider",
+      "group": "GG-Role-Provider",
+      "owner": "elena.diaz",
+      "risk": "elevated",
+      "eligible": [
+        "Providers"
+      ],
+      "last_certified": "2026-09-10",
+      "members": 10,
+      "permissions": [
+        {
+          "Role": "Provider",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_clinical: read clinical.* for own care-team patients (row-level security)",
+          "Access": "read",
+          "DataClass": "PHI"
+        },
+        {
+          "Role": "Provider",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_clinical: write notes and orders",
+          "Access": "write",
+          "DataClass": "PHI"
+        }
+      ]
+    },
+    {
+      "role": "Billing",
+      "group": "GG-Role-Billing",
+      "owner": "eva.jensen",
+      "risk": "elevated",
+      "eligible": [
+        "Billing"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 9,
+      "permissions": [
+        {
+          "Role": "Billing",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_billing: read billing.*",
+          "Access": "read",
+          "DataClass": "Financial"
+        },
+        {
+          "Role": "Billing",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_billing: read patient billing fields incl. full birth date",
+          "Access": "read",
+          "DataClass": "PII"
+        },
+        {
+          "Role": "Billing",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_billing: write claims",
+          "Access": "write",
+          "DataClass": "Financial"
+        },
+        {
+          "Role": "Billing",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "Diagnosis text masked except codes",
+          "Access": "masked",
+          "DataClass": "PHI"
+        }
+      ]
+    },
+    {
+      "role": "PracticeMgr",
+      "group": "GG-Role-PracticeMgr",
+      "owner": "eva.jensen",
+      "risk": "elevated",
+      "eligible": [
+        "Management"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 3,
+      "permissions": [
+        {
+          "Role": "PracticeMgr",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_reporting: read aggregate views, no full SSN",
+          "Access": "read",
+          "DataClass": "PHI (aggregate)"
+        }
+      ]
+    },
+    {
+      "role": "ITAdmin",
+      "group": "GG-Role-ITAdmin",
+      "owner": "tina.santos",
+      "risk": "privileged",
+      "eligible": [
+        "adm"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 3,
+      "permissions": [
+        {
+          "Role": "ITAdmin",
+          "System": "DC01, SQL01, WS01-02",
+          "Permission": "Local and server administration",
+          "Access": "admin",
+          "DataClass": "System"
+        },
+        {
+          "Role": "ITAdmin",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "No PHI read by default",
+          "Access": "none",
+          "DataClass": "PHI"
+        }
+      ]
+    },
+    {
+      "role": "SQLAdmin",
+      "group": "GG-Priv-SQLAdmin",
+      "owner": "tina.santos",
+      "risk": "privileged",
+      "eligible": [
+        "adm"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 2,
+      "permissions": [
+        {
+          "Role": "SQLAdmin",
+          "System": "SQL01",
+          "Permission": "sysadmin, every action in SQL Server Audit",
+          "Access": "admin",
+          "DataClass": "PHI"
+        }
+      ]
+    },
+    {
+      "role": "BreakGlass",
+      "group": "GG-Priv-BreakGlass",
+      "owner": "eva.jensen",
+      "risk": "privileged",
+      "eligible": [
+        "sealed"
+      ],
+      "last_certified": "2026-11-28",
+      "members": 2,
+      "permissions": [
+        {
+          "Role": "BreakGlass",
+          "System": "SQL01 LakesideEHR",
+          "Permission": "role_breakglass: read clinical.* unfiltered; Wazuh alert level 12 on use",
+          "Access": "read",
+          "DataClass": "PHI"
+        }
+      ]
+    }
+  ],
+  "role_findings": [
+    {
+      "check": "sod_conflict",
+      "severity": "critical",
+      "subject": "bruno.garcia",
+      "detail": "SOD-03: holds SQLAdmin and Billing (bruno.garcia). A DBA who also works in the data could change records and the audit trail that shows it."
+    },
+    {
+      "check": "role_ineligible_member",
+      "severity": "high",
+      "subject": "bruno.garcia",
+      "detail": "SQLAdmin may only be held by an adm- account"
+    },
+    {
+      "check": "role_owner_inactive",
+      "severity": "high",
+      "subject": "Nurse",
+      "detail": "Owner celia.nguyen is no longer employed; nobody is accountable for this role"
+    },
+    {
+      "check": "sod_conflict",
+      "severity": "high",
+      "subject": "victor.hughes",
+      "detail": "SOD-01: holds FrontDesk and Billing (victor.hughes). One person could register a patient visit and post its payment, hiding a skimmed copay."
+    },
+    {
+      "check": "role_ineligible_member",
+      "severity": "medium",
+      "subject": "bruno.jensen",
+      "detail": "PracticeMgr is not for Billing staff"
+    },
+    {
+      "check": "role_ineligible_member",
+      "severity": "medium",
+      "subject": "victor.hughes",
+      "detail": "Billing is not for FrontDesk staff"
+    },
+    {
+      "check": "shadow_role",
+      "severity": "medium",
+      "subject": "GG-Role-Referrals",
+      "detail": "Not in the role catalog, so nobody owns or reviews it; held by ines.flores"
+    },
+    {
+      "check": "sod_conflict",
+      "severity": "medium",
+      "subject": "bruno.jensen",
+      "detail": "SOD-02: holds Billing and PracticeMgr (bruno.jensen). One person could post write-offs and approve the reports that should catch them."
+    }
+  ],
+  "role_certification": {
+    "campaign": "2026Q4",
+    "total": 17,
+    "decided": 15,
+    "confirmed": 14,
+    "changes": [
+      {
+        "role": "Billing",
+        "system": "SQL01 LakesideEHR",
+        "permission": "role_billing: read patient billing fields incl. full birth date",
+        "request": "Billing needs year of birth for eligibility checks only; mask the full date",
+        "by": "eva.jensen"
+      }
+    ],
+    "roles_certified": {
+      "FrontDesk": "2026-11-28 11:51",
+      "Nurse": "2026-11-28 11:57",
+      "Billing": "2026-11-28 11:33",
+      "PracticeMgr": "2026-11-28 11:36",
+      "ITAdmin": "2026-11-28 12:03",
+      "SQLAdmin": "2026-11-28 12:06",
+      "BreakGlass": "2026-11-28 11:39"
+    },
+    "roles_open": [
+      "Provider"
+    ],
+    "problems": [],
+    "evidence": [
+      {
+        "file": "2026Q4_roles_eva.jensen.csv",
+        "sha256": "245ddb26d00f02a1053c6d9242948bb57bc5756f2686b2f17bc6a971fb249fdf",
+        "bytes": 1040
+      },
+      {
+        "file": "2026Q4_roles_tina.santos.csv",
+        "sha256": "b538cb022ebb2609fb0df5be6edca11f357c620e87d13914b15106afe607b7d7",
+        "bytes": 1324
+      }
+    ],
+    "completion": 0.882
+  }
+}

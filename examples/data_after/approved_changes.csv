@@ -1,0 +1,6 @@
+Ticket,Group,Member,Action,ApprovedBy,ApprovedOn
+CHG-1042,Backup Operators,svc-backup,add,tina.santos,2026-11-09 09:00
+CHG-1051,Schema Admins,adm-wendy.zamora,add,tina.santos,2026-11-21 09:00
+CHG-1051,Schema Admins,adm-wendy.zamora,remove,tina.santos,2026-11-21 09:00
+CHG-1100,GG-Priv-SQLAdmin,bruno.garcia,remove,change-board,2026-12-01 10:00
+CHG-1100,Domain Admins,hugo.torres,remove,change-board,2026-12-01 10:00

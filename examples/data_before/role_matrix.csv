@@ -1,0 +1,7 @@
+Department,OU,Groups
+FrontDesk,"OU=FrontDesk,OU=Staff,OU=Lakeside",GG-Role-FrontDesk
+Nursing,"OU=Nursing,OU=Staff,OU=Lakeside",GG-Role-Nurse
+Providers,"OU=Providers,OU=Staff,OU=Lakeside",GG-Role-Provider
+Billing,"OU=Billing,OU=Staff,OU=Lakeside",GG-Role-Billing
+Management,"OU=Management,OU=Staff,OU=Lakeside",GG-Role-PracticeMgr
+IT,"OU=IT,OU=Lakeside",

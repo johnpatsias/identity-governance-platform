@@ -1,0 +1,2 @@
+role,system,permission,request,by
+Billing,SQL01 LakesideEHR,role_billing: read patient billing fields incl. full birth date,Billing needs year of birth for eligibility checks only; mask the full date,eva.jensen

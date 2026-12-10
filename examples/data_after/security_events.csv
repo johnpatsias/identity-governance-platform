@@ -1,0 +1,53 @@
+TimeCreated,EventID,RecordId,Computer,SubjectUserName,TargetUserName,GroupName
+2026-09-20 13:00,4725,880005,DC01.lakeside.lab,adm-dario.flores,yara.vargas,
+2026-09-20 13:01,4729,880006,DC01.lakeside.lab,adm-dario.flores,yara.vargas,GG-Role-Billing
+2026-09-24 12:00,4725,880003,DC01.lakeside.lab,adm-dario.flores,carla.ortiz,
+2026-09-24 12:01,4729,880004,DC01.lakeside.lab,adm-dario.flores,carla.ortiz,GG-Role-FrontDesk
+2026-10-02 04:30,4725,880001,DC01.lakeside.lab,adm-dario.flores,celia.nguyen,
+2026-10-02 04:31,4729,880002,DC01.lakeside.lab,adm-dario.flores,celia.nguyen,GG-Role-Nurse
+2026-10-14 07:00,4725,880011,DC01.lakeside.lab,adm-dario.flores,pablo.zamora,
+2026-10-14 07:01,4729,880012,DC01.lakeside.lab,adm-dario.flores,pablo.zamora,GG-Role-FrontDesk
+2026-10-22 15:00,4725,880007,DC01.lakeside.lab,adm-dario.flores,alma.santos,
+2026-10-22 15:01,4729,880008,DC01.lakeside.lab,adm-dario.flores,alma.santos,GG-Role-Nurse
+2026-11-01 09:00,4728,880016,DC01.lakeside.lab,adm-paula.young,bruno.garcia,GG-Priv-SQLAdmin
+2026-11-06 03:00,4725,880009,DC01.lakeside.lab,adm-dario.flores,sara.alvarez,
+2026-11-06 03:01,4729,880010,DC01.lakeside.lab,adm-dario.flores,sara.alvarez,GG-Role-Provider
+2026-11-10 14:00,4728,880013,DC01.lakeside.lab,adm-dario.flores,svc-backup,Backup Operators
+2026-11-22 14:00,4728,880014,DC01.lakeside.lab,adm-dario.flores,adm-wendy.zamora,Schema Admins
+2026-11-22 15:00,4729,880015,DC01.lakeside.lab,adm-dario.flores,adm-wendy.zamora,Schema Admins
+2026-11-28 02:14,4728,880017,DC01.lakeside.lab,wendy.zamora,hugo.torres,Domain Admins
+2026-12-01 10:02,4729,880018,DC01.lakeside.lab,adm-dario.flores,temp.contractor,GG-Role-Billing
+2026-12-01 10:04,4725,880019,DC01.lakeside.lab,adm-dario.flores,temp.contractor,
+2026-12-01 10:06,4729,880020,DC01.lakeside.lab,adm-dario.flores,olga.alvarez,GG-Role-Nurse
+2026-12-01 10:08,4725,880021,DC01.lakeside.lab,adm-dario.flores,olga.alvarez,
+2026-12-01 10:10,4729,880022,DC01.lakeside.lab,adm-dario.flores,iris.hughes,GG-Role-FrontDesk
+2026-12-01 10:12,4725,880023,DC01.lakeside.lab,adm-dario.flores,iris.hughes,
+2026-12-01 10:14,4729,880024,DC01.lakeside.lab,adm-dario.flores,ana.nguyen,GG-Role-Billing
+2026-12-01 10:16,4725,880025,DC01.lakeside.lab,adm-dario.flores,ana.nguyen,
+2026-12-01 10:18,4729,880026,DC01.lakeside.lab,adm-dario.flores,old.scanner,GG-Role-FrontDesk
+2026-12-01 10:20,4725,880027,DC01.lakeside.lab,adm-dario.flores,old.scanner,
+2026-12-01 10:22,4729,880028,DC01.lakeside.lab,adm-dario.flores,rosa.jensen,GG-Role-Provider
+2026-12-01 10:24,4725,880029,DC01.lakeside.lab,adm-dario.flores,rosa.jensen,
+2026-12-01 10:26,4729,880030,DC01.lakeside.lab,adm-dario.flores,victor.abbott,GG-Role-FrontDesk
+2026-12-01 10:28,4725,880031,DC01.lakeside.lab,adm-dario.flores,victor.abbott,
+2026-12-01 10:30,4729,880032,DC01.lakeside.lab,adm-dario.flores,zoe.quintero,GG-Role-Nurse
+2026-12-01 10:32,4725,880033,DC01.lakeside.lab,adm-dario.flores,zoe.quintero,
+2026-12-01 10:34,4720,880034,DC01.lakeside.lab,adm-dario.flores,hugo.hughes,
+2026-12-01 10:36,4728,880035,DC01.lakeside.lab,adm-dario.flores,hugo.hughes,GG-Role-Nurse
+2026-12-01 10:38,4720,880036,DC01.lakeside.lab,adm-dario.flores,sam.cruz,
+2026-12-01 10:40,4728,880037,DC01.lakeside.lab,adm-dario.flores,sam.cruz,GG-Role-FrontDesk
+2026-12-01 10:42,4720,880038,DC01.lakeside.lab,adm-dario.flores,yara.ortiz,
+2026-12-01 10:44,4728,880039,DC01.lakeside.lab,adm-dario.flores,yara.ortiz,GG-Role-Billing
+2026-12-01 10:46,4729,880040,DC01.lakeside.lab,adm-dario.flores,hugo.garcia,GG-Role-FrontDesk
+2026-12-01 10:48,4728,880041,DC01.lakeside.lab,adm-dario.flores,hugo.garcia,GG-Role-Billing
+2026-12-01 10:50,4729,880042,DC01.lakeside.lab,adm-dario.flores,vera.walsh,GG-Role-Nurse
+2026-12-01 10:52,4728,880043,DC01.lakeside.lab,adm-dario.flores,vera.walsh,GG-Role-PracticeMgr
+2026-12-01 10:54,4729,880044,DC01.lakeside.lab,adm-dario.flores,billing.temp,GG-Role-Billing
+2026-12-01 10:56,4725,880045,DC01.lakeside.lab,adm-dario.flores,billing.temp,
+2026-12-01 10:58,4729,880046,DC01.lakeside.lab,adm-dario.flores,frontdesk,GG-Role-FrontDesk
+2026-12-01 11:00,4725,880047,DC01.lakeside.lab,adm-dario.flores,frontdesk,
+2026-12-01 11:02,4729,880048,DC01.lakeside.lab,adm-dario.flores,bruno.garcia,GG-Priv-SQLAdmin
+2026-12-01 11:04,4729,880049,DC01.lakeside.lab,adm-dario.flores,bruno.jensen,GG-Role-PracticeMgr
+2026-12-01 11:06,4729,880050,DC01.lakeside.lab,adm-dario.flores,hugo.torres,Domain Admins
+2026-12-01 11:08,4729,880051,DC01.lakeside.lab,adm-dario.flores,ines.flores,GG-Role-Referrals
+2026-12-01 11:10,4729,880052,DC01.lakeside.lab,adm-dario.flores,victor.hughes,GG-Role-Billing

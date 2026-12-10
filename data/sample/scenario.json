@@ -1,0 +1,54 @@
+{
+  "joiners": [
+    "hugo.hughes",
+    "sam.cruz",
+    "yara.ortiz"
+  ],
+  "movers": [
+    "hugo.garcia",
+    "vera.walsh"
+  ],
+  "leavers_missed": [
+    "temp.contractor",
+    "olga.alvarez",
+    "iris.hughes"
+  ],
+  "leavers_done": [
+    "celia.nguyen",
+    "carla.ortiz",
+    "yara.vargas",
+    "alma.santos",
+    "sara.alvarez",
+    "pablo.zamora"
+  ],
+  "orphans": [
+    "frontdesk",
+    "billing.temp",
+    "old.scanner"
+  ],
+  "stale": [
+    "victor.abbott",
+    "zoe.quintero",
+    "rosa.jensen",
+    "ana.nguyen",
+    "old.scanner"
+  ],
+  "stale_92_days": "victor.abbott",
+  "rogue_domain_admin": "hugo.torres",
+  "rogue_actor": "wendy.zamora",
+  "sql_admin_creep": "bruno.garcia",
+  "shadow_role_holder": "ines.flores",
+  "departed_role_owner": "celia.nguyen",
+  "sod_frontdesk_billing": "victor.hughes",
+  "sod_billing_practicemgr": "bruno.jensen",
+  "it_staff": [
+    "dario.flores",
+    "wendy.zamora",
+    "paula.young"
+  ],
+  "admin_accounts": [
+    "adm-dario.flores",
+    "adm-wendy.zamora",
+    "adm-paula.young"
+  ]
+}
