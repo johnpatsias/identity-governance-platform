@@ -91,7 +91,7 @@ def test_role_certification_routes_and_records(sample_dir):
 
 def test_role_change_without_detail_is_a_problem(work_dir):
     ds, catalog, _ = _setup(work_dir)
-    path = next((work_dir / "cert_decisions_final").glob("2026Q4_roles_*.csv"))
+    path = sorted((work_dir / "cert_decisions_final").glob("2026Q4_roles_*.csv"))[0]
     rows = list(csv.DictReader(open(path, encoding="utf-8")))
     rows[0]["Decision"], rows[0]["Comment"] = "Change", ""
     with open(path, "w", newline="", encoding="utf-8") as fh:

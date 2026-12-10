@@ -56,7 +56,8 @@ def test_completed_campaign_turns_revokes_into_actions(sample_dir, scenario):
 
 
 def test_tampered_rows_are_rejected(work_dir):
-    path = next((work_dir / "cert_decisions_final").glob("*.csv"))
+    # Access campaign file (not a role-owner file); sorted so the pick is the same on every OS.
+    path = sorted(p for p in (work_dir / "cert_decisions_final").glob("*.csv") if "_roles_" not in p.name)[0]
     rows = _rows(path)
     rows[0]["Reviewer"] = "someone-else"
     rows[1]["Decision"] = "Maybe"
